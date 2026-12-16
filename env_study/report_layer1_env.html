@@ -1,0 +1,147 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8"/>
+<meta name="viewport" content="width=device-width,initial-scale=1"/>
+<title>第一层（环境层）历史研究 · 第二步检验报告（V3 · WP4 最终版）</title>
+<style>
+  :root { --bg:#f8fafc; --card:#ffffff; --border:#e2e8f0; --text:#0f172a; --muted:#64748b; }
+  * { box-sizing:border-box; }
+  body { margin:0; padding:20px; background:var(--bg); color:var(--text); font-family:-apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif; line-height:1.6; font-size:13.5px; }
+  .wrap { max-width:1380px; margin:0 auto; }
+  .hero { background:linear-gradient(135deg,#0f172a 0%,#1e293b 100%); color:#fff; padding:24px 28px; border-radius:12px; margin-bottom:18px; }
+  .hero h1 { margin:0 0 8px 0; font-size:21px; }
+  .hero p { margin:4px 0; color:#cbd5e1; font-size:13px; }
+  .verdict-banner { background:#1e293b; border:1px solid #475569; border-left:5px solid #f59e0b; padding:12px 16px; border-radius:8px; margin-top:12px; color:#fef3c7; font-size:14px; font-weight:600; }
+  .card { background:var(--card); border:1px solid var(--border); border-radius:10px; padding:18px 20px; margin-bottom:18px; box-shadow:0 1px 2px rgba(15,23,42,0.04); }
+  .card h2 { margin:0 0 10px 0; font-size:16.5px; border-left:4px solid #0f172a; padding-left:10px; }
+  .card h3 { margin:14px 0 8px 0; font-size:14.5px; color:#1e293b; }
+  .warn-box { background:#fffbeb; border:1px solid #fcd34d; border-left:4px solid #d97706; padding:12px 15px; border-radius:6px; margin:10px 0; font-size:13px; color:#78350f; }
+  .info-box { background:#f1f5f9; border:1px solid #cbd5e1; border-left:4px solid #334155; padding:12px 15px; border-radius:6px; margin:10px 0; font-size:13px; color:#1e293b; }
+  .sent-box { background:#f8fafc; border:1px solid var(--border); border-radius:6px; padding:10px 13px; margin-bottom:8px; font-size:13px; }
+  .sent-tag { display:inline-block; background:#0f172a; color:#fff; padding:1px 7px; border-radius:4px; font-size:11.5px; font-weight:600; margin-right:6px; }
+  .tbl-wrap { overflow-x:auto; }
+  table { width:100%; border-collapse:collapse; font-size:12.5px; }
+  th, td { border:1px solid var(--border); padding:7px 8px; vertical-align:top; text-align:left; }
+  th { background:#f1f5f9; font-weight:700; color:#1e293b; white-space:nowrap; }
+  .num { text-align:right; font-variant-numeric:tabular-nums; white-space:nowrap; }
+  .micro { font-size:11px; color:var(--muted); }
+  .small { font-size:12px; color:#334155; }
+  .row-ref { background:#f8fafc; color:#475569; }
+  .sec-sep td { background:#e2e8f0; font-weight:700; color:#0f172a; padding:6px 10px; }
+  .pill { display:inline-block; padding:2px 7px; border-radius:4px; font-size:11.5px; font-weight:700; white-space:nowrap; }
+  .pill-strong { background:#ccfbf1; color:#115e59; border:1px solid #5eead4; }
+  .pill-clue { background:#e0e7ff; color:#3730a3; border:1px solid #a5b4fc; }
+  .pill-weak { background:#fef3c7; color:#92400e; border:1px solid #fcd34d; }
+  .pill-none { background:#f1f5f9; color:#475569; border:1px solid #cbd5e1; }
+  .tag-ok { display:inline-block; background:#ccfbf1; color:#115e59; padding:1px 5px; border-radius:4px; font-size:10.5px; font-weight:600; }
+  .tag-muted { display:inline-block; background:#f1f5f9; color:#64748b; padding:1px 5px; border-radius:4px; font-size:10.5px; }
+  .cell-hi { background:#ccfbf1; font-weight:700; } .cell-md { background:#ecfdf5; }
+  code { background:#f1f5f9; padding:1px 4px; border-radius:3px; font-size:11.5px; }
+</style>
+</head>
+<body>
+<style id="tl-site-bar-style">.tl-site-bar{position:relative;z-index:999;background:#0f2540;color:#e2e8f0;font:13px/1.4 -apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif;border-bottom:1px solid rgba(255,255,255,.12);}.tl-site-bar-in{max-width:1380px;margin:0 auto;padding:8px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;}.tl-sb-home{color:#fff !important;text-decoration:none !important;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.12);white-space:nowrap;}.tl-sb-home:hover{background:rgba(255,255,255,.22);}.tl-sb-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}.tl-sb-sep{color:rgba(255,255,255,.32);margin:0 2px;user-select:none;}.tl-sb-pill{color:#cbd5e1 !important;text-decoration:none !important;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:12px;white-space:nowrap;}.tl-sb-pill:hover{color:#fff !important;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08);}.tl-sb-cur{background:#fff !important;color:#0f2540 !important;border-color:#fff !important;font-weight:700;}@media print{.tl-site-bar{display:none !important;}}</style>
+<nav class="tl-site-bar" aria-label="站点导航"><div class="tl-site-bar-in"><a class="tl-sb-home" href="../index.html">← 返回三层研究总览</a><div class="tl-sb-links"><a class="tl-sb-pill" href="../cycle_anatomy/station_01/station_01_2001_2005.html">第 1 站 (2001–2005)</a><a class="tl-sb-pill" href="../cycle_anatomy/station_02/station_02_2005_2008.html">第 2 站 (2005–2008)</a><span class="tl-sb-sep">|</span><a class="tl-sb-pill tl-sb-cur" href="../env_study/report_layer1_env.html">环境层</a><a class="tl-sb-pill" href="../struct_study/atlas_layer2_struct.html">结构层</a><a class="tl-sb-pill" href="../macro_mismatch/report_macro_mismatch.html">跨层错配</a></div></div></nav>
+
+<div class="wrap">
+  <div class="hero">
+    <h1>第一层（环境层）历史研究 · 第二步候选共性检验报告（V3 · WP4 最终版）</h1>
+    <p>严格零前视因果面板（2000–2026，6,529 交易日，已修复 PPI 41 个月错位）｜冻结阈值一次性跑完，零事后调参</p>
+    <div class="verdict-banner">
+      最终裁决：环境层只作背景描述（0 项强共性） —— 第一层送检 5 项中：强共性 0 项 ｜ 弱共性 4 项 ｜ 无共性 1 项。（跨层参照的第二层估值旁注 V 仅作为第二层研究线索，含价格内生性，不评定为第一层必要条件。）
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>一、核心检验总表（基准率、1,000 次有效区间循环平移、顶底对照与稳健性）</h2>
+    <p class="small">四档评定规则（第六节）：<code>强共性</code> 须同时满足 <code>k ≥ n-1</code>、有效区间循环平移分位 <code>≥ 95%</code>（定义：<code>P(sim &lt; k)</code>，等价单侧 <code>p ≤ 0.05</code>）、换用备选日期后仍有 <code>k ≥ n-2</code>；<code>弱共性</code> 须 <code>k/n ≥ 2/3</code> 且循环平移分位 <code>≥ 80%</code>；其余为 <code>无共性</code>。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>编号</th><th>候选状态表达</th><th class="num">本侧命中 (-1d)</th><th class="num">全样本基准率</th>
+            <th class="num">1000次循环平移分位</th><th class="num">另一侧命中 / 顶底对照</th><th>时间属性</th>
+            <th class="num">备选日期稳健性</th><th class="num">核心6轮稳健性</th><th>旧PPI对照</th><th>四档评定</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr class="sec-sep"><td colspan="11">第一层（环境层）正式送检 5 项候选（不计入第二层估值）</td></tr>
+          <tr class=''><td><strong>C-B1</strong><br/><span class='micro'>熊转牛（主要底部）</span></td><td><strong>钱链已离开收紧，或盈利环境已向上</strong><br/><code class='micro'>money_chain != &#x27;收紧&#x27; or earnings_env == &#x27;向上&#x27;</code></td><td class='num'><strong>7/8</strong> (88%)<br/><span class='micro'>例:B1</span></td><td class='num'>86.5%<br/><span class='micro'>有效6529日</span></td><td class='num'><strong>25.9%</strong><br/><span class='micro'>穷举:27.7% (p=0.741)</span></td><td class='num'>5/8 (62%)<br/><span class='micro'>差+25.0pp</span> <span class="tag-muted">未达区分线</span></td><td><strong>不适用（无共性）</strong></td><td class='num'>7/8<br/><span class='micro'>最严:7/8</span></td><td class='num'>6/6<br/><span class='micro'>分位:63.9%</span></td><td class='micro'>25.1% (无共性)</td><td><span class="pill pill-none">无共性</span></td></tr><tr class=''><td><strong>C-B3</strong><br/><span class='micro'>熊转牛（主要底部）</span></td><td><strong>政策源头已放松，或官方制造业 PMI 扩张上行</strong><br/><code class='micro'>L1 == &#x27;有利&#x27; or E2 == &#x27;有利&#x27;</code></td><td class='num'><strong>7/7</strong> (100%)<br/><span class='micro'>例:无</span></td><td class='num'>77.0%<br/><span class='micro'>有效5252日</span></td><td class='num'><strong>87.6%</strong><br/><span class='micro'>穷举:86.2% (p=0.124)</span></td><td class='num'>5/6 (83%)<br/><span class='micro'>差+16.7pp</span> <span class="tag-muted">未达区分线</span></td><td><strong>先行端倪</strong></td><td class='num'>6/7<br/><span class='micro'>最严:6/7</span></td><td class='num'>6/6<br/><span class='micro'>分位:81.6%</span></td><td class='micro'>87.6% (弱共性)</td><td><span class="pill pill-weak">弱共性</span></td></tr><tr class=''><td><strong>C-B4</strong><br/><span class='micro'>熊转牛（主要底部）</span></td><td><strong>PPI 同比未处于连续回落</strong><br/><code class='micro'>E1 != &#x27;不利&#x27;</code></td><td class='num'><strong>7/8</strong> (88%)<br/><span class='micro'>例:B7</span></td><td class='num'>60.5%<br/><span class='micro'>有效6529日</span></td><td class='num'><strong>88.6%</strong><br/><span class='micro'>穷举:87.9% (p=0.114)</span></td><td class='num'>2/8 (25%)<br/><span class='micro'>差+62.5pp</span> <span class="tag-ok">可区分顶底</span></td><td><strong>同步</strong></td><td class='num'>7/8<br/><span class='micro'>最严:7/8</span></td><td class='num'>5/6<br/><span class='micro'>分位:71.5%</span></td><td class='micro'>89.4% (弱共性)</td><td><span class="pill pill-weak">弱共性</span></td></tr><tr class=''><td><strong>C-T1</strong><br/><span class='micro'>牛转熊（主要顶部）</span></td><td><strong>10Y 长端国债利率未处于下行趋势</strong><br/><code class='micro'>L3 != &#x27;有利&#x27;</code></td><td class='num'><strong>7/7</strong> (100%)<br/><span class='micro'>例:无</span></td><td class='num'>70.4%<br/><span class='micro'>有效5971日</span></td><td class='num'><strong>91.7%</strong><br/><span class='micro'>穷举:91.8% (p=0.083)</span></td><td class='num'>3/8 (38%)<br/><span class='micro'>差+62.5pp</span> <span class="tag-ok">可区分顶底</span></td><td><strong>先行端倪</strong></td><td class='num'>6/7<br/><span class='micro'>最严:6/7</span></td><td class='num'>5/5<br/><span class='micro'>分位:81.4%</span></td><td class='micro'>91.7% (弱共性)</td><td><span class="pill pill-weak">弱共性</span></td></tr><tr class=''><td><strong>C-T2</strong><br/><span class='micro'>牛转熊（主要顶部）</span></td><td><strong>钱链已转入收紧，或工业品价格 PPI 连续回落</strong><br/><code class='micro'>money_chain == &#x27;收紧&#x27; or E1 == &#x27;不利&#x27;</code></td><td class='num'><strong>7/8</strong> (88%)<br/><span class='micro'>例:T8</span></td><td class='num'>59.9%<br/><span class='micro'>有效6529日</span></td><td class='num'><strong>89.5%</strong><br/><span class='micro'>穷举:89.5% (p=0.105)</span></td><td class='num'>4/8 (50%)<br/><span class='micro'>差+37.5pp</span> <span class="tag-muted">未达区分线</span></td><td><strong>先行端倪</strong></td><td class='num'>6/8<br/><span class='micro'>最严:6/8</span></td><td class='num'>5/6<br/><span class='micro'>分位:76.5%</span></td><td class='micro'>91.0% (弱共性)</td><td><span class="pill pill-weak">弱共性</span></td></tr>
+          <tr class="sec-sep"><td colspan="11">跨层对照：第二层估值旁注 V（按 1.2 节不归属第一层，仅供解释反例与指向第二层研究）</td></tr>
+          <tr class='row-ref'><td><strong>REF-V-BOT</strong><br/><span class='micro'>第二层旁注（底部参照）</span></td><td><strong>上证平均 PE 近 60 月分位 ≤ 35%（第二层估值旁注，非第一层）</strong><br/><code class='micro'>V == &#x27;有利&#x27;</code></td><td class='num'><strong>7/8</strong> (88%)<br/><span class='micro'>例:B6</span></td><td class='num'>51.4%<br/><span class='micro'>有效6050日</span></td><td class='num'><strong>98.2%</strong><br/><span class='micro'>穷举:98.0% (p=0.018)</span></td><td class='num'>0/7 (0%)<br/><span class='micro'>差+87.5pp</span> <span class="tag-ok">可区分顶底</span></td><td><strong>先行端倪</strong></td><td class='num'>7/8<br/><span class='micro'>最严:7/8</span></td><td class='num'>5/6<br/><span class='micro'>分位:91.0%</span></td><td class='micro'>98.2% (强共性（必要条件候选）)</td><td><span class="pill pill-clue">第二层线索（含价格内生性）</span></td></tr><tr class='row-ref'><td><strong>REF-V-TOP</strong><br/><span class='micro'>第二层旁注（顶部参照）</span></td><td><strong>上证平均 PE 近 60 月分位 &gt; 35%（非低估 · 第二层估值旁注）</strong><br/><code class='micro'>V != &#x27;有利&#x27;</code></td><td class='num'><strong>7/7</strong> (100%)<br/><span class='micro'>例:无</span></td><td class='num'>48.6%<br/><span class='micro'>有效6050日</span></td><td class='num'><strong>100.0%</strong><br/><span class='micro'>穷举:100.0% (p=0.000)</span></td><td class='num'>1/8 (12%)<br/><span class='micro'>差+87.5pp</span> <span class="tag-ok">可区分顶底</span></td><td><strong>先行端倪</strong></td><td class='num'>7/7<br/><span class='micro'>最严:7/7</span></td><td class='num'>5/5<br/><span class='micro'>分位:99.1%</span></td><td class='micro'>100.0% (强共性（必要条件候选）)</td><td><span class="pill pill-clue">第二层线索（含价格内生性）</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>二、时间剖面检验（偏移 -250 至 +120 交易日命中率）</h2>
+    <p class="small">判定规则：<code>-60d</code> 处命中率已 <code>≥ 66.7%</code> 记为「先行端倪」；仅 <code>-1d</code> 处达标记为「同步」；<code>-1d</code> 不足而 <code>+60/+120d</code> 达标记为「滞后确认」。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>编号与候选</th><th class='num'>-250d</th><th class='num'>-120d</th><th class='num'>-60d</th><th class='num'>-20d</th><th class='num'>-1d</th><th class='num'>+20d</th><th class='num'>+60d</th><th class='num'>+120d</th><th>时间属性</th></tr>
+        </thead>
+        <tbody>
+          <tr class=''><td><strong>C-B1</strong> 钱链已离开收紧，或盈利环境已向上</td><td class='num cell-hi'>7/8<br/><span class='micro'>88%</span></td><td class='num cell-hi'>8/8<br/><span class='micro'>100%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td class='num cell-hi'>7/8<br/><span class='micro'>88%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td class='num cell-hi'>8/8<br/><span class='micro'>100%</span></td><td><strong>不适用（无共性）</strong></td></tr><tr class=''><td><strong>C-B3</strong> 政策源头已放松，或官方制造业 PMI 扩张上行</td><td class='num cell-hi'>5/6<br/><span class='micro'>83%</span></td><td class='num cell-hi'>6/6<br/><span class='micro'>100%</span></td><td class='num cell-md'>4/6<br/><span class='micro'>67%</span></td><td class='num cell-hi'>5/6<br/><span class='micro'>83%</span></td><td class='num cell-hi'>7/7<br/><span class='micro'>100%</span></td><td class='num cell-md'>5/7<br/><span class='micro'>71%</span></td><td class='num cell-md'>5/7<br/><span class='micro'>71%</span></td><td class='num cell-hi'>7/7<br/><span class='micro'>100%</span></td><td><strong>先行端倪</strong></td></tr><tr class=''><td><strong>C-B4</strong> PPI 同比未处于连续回落</td><td class='num '>4/8<br/><span class='micro'>50%</span></td><td class='num cell-hi'>7/8<br/><span class='micro'>88%</span></td><td class='num '>4/8<br/><span class='micro'>50%</span></td><td class='num '>5/8<br/><span class='micro'>62%</span></td><td class='num cell-hi'>7/8<br/><span class='micro'>88%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td class='num '>3/8<br/><span class='micro'>38%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td><strong>同步</strong></td></tr><tr class=''><td><strong>C-T1</strong> 10Y 长端国债利率未处于下行趋势</td><td class='num cell-md'>5/7<br/><span class='micro'>71%</span></td><td class='num '>4/7<br/><span class='micro'>57%</span></td><td class='num cell-md'>5/7<br/><span class='micro'>71%</span></td><td class='num cell-hi'>7/7<br/><span class='micro'>100%</span></td><td class='num cell-hi'>7/7<br/><span class='micro'>100%</span></td><td class='num cell-hi'>7/7<br/><span class='micro'>100%</span></td><td class='num cell-hi'>6/7<br/><span class='micro'>86%</span></td><td class='num '>3/7<br/><span class='micro'>43%</span></td><td><strong>先行端倪</strong></td></tr><tr class=''><td><strong>C-T2</strong> 钱链已转入收紧，或工业品价格 PPI 连续回落</td><td class='num '>3/8<br/><span class='micro'>38%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td class='num cell-hi'>7/8<br/><span class='micro'>88%</span></td><td class='num cell-hi'>7/8<br/><span class='micro'>88%</span></td><td class='num cell-hi'>7/8<br/><span class='micro'>88%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td><strong>先行端倪</strong></td></tr>
+          <tr class="sec-sep"><td colspan="10">第二层估值旁注参照</td></tr>
+          <tr class='row-ref'><td><strong>REF-V-BOT</strong> 上证平均 PE 近 60 月分位 ≤ 35%（第二层估值旁注，非第一层）</td><td class='num '>3/8<br/><span class='micro'>38%</span></td><td class='num '>5/8<br/><span class='micro'>62%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td class='num cell-hi'>7/8<br/><span class='micro'>88%</span></td><td class='num cell-md'>6/8<br/><span class='micro'>75%</span></td><td class='num '>4/8<br/><span class='micro'>50%</span></td><td class='num '>3/8<br/><span class='micro'>38%</span></td><td><strong>先行端倪</strong></td></tr><tr class='row-ref'><td><strong>REF-V-TOP</strong> 上证平均 PE 近 60 月分位 &gt; 35%（非低估 · 第二层估值旁注）</td><td class='num '>2/7<br/><span class='micro'>29%</span></td><td class='num cell-md'>5/7<br/><span class='micro'>71%</span></td><td class='num cell-md'>5/7<br/><span class='micro'>71%</span></td><td class='num cell-hi'>7/7<br/><span class='micro'>100%</span></td><td class='num cell-hi'>7/7<br/><span class='micro'>100%</span></td><td class='num cell-hi'>7/7<br/><span class='micro'>100%</span></td><td class='num cell-hi'>6/7<br/><span class='micro'>86%</span></td><td class='num cell-md'>5/7<br/><span class='micro'>71%</span></td><td><strong>先行端倪</strong></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>三、反向核对（防止把必要条件误当买入/卖出信号）</h2>
+    <p class="small">统计该状态连续成立 <code>≥ 20</code> 个交易日的独立时段总数及包含目标拐点的段数；并统计该状态成立的全部月末，主基准指数此后 <code>250</code> 个交易日的收益中位数、上涨比例与深跌超过 <code>20%</code> 比例（括号内为全有效区间无条件基线）。</p>
+    <div class="tbl-wrap">
+      <table>
+        <thead>
+          <tr><th>编号与候选</th><th class="num">成立时段数(≥20d)</th><th class="num">含目标拐点段数</th><th class="num">成立月末数</th><th class="num">后250日收益中位数</th><th class="num">后250日上涨比例</th><th class="num">后250日跌超20%比例</th></tr>
+        </thead>
+        <tbody>
+          <tr class=''><td><strong>C-B1</strong> 钱链已离开收紧，或盈利环境已向上</td><td class='num'>11 段</td><td class='num'><strong>3</strong> / 11 (27.3%)</td><td class='num'>269 月</td><td class='num'><strong>+1.1%</strong> <span class='micro'>(基线 +0.7%)</span></td><td class='num'>50.9% <span class='micro'>(基线 50.5%)</span></td><td class='num'>13.8% <span class='micro'>(基线 13.2%)</span></td></tr><tr class=''><td><strong>C-B3</strong> 政策源头已放松，或官方制造业 PMI 扩张上行</td><td class='num'>17 段</td><td class='num'><strong>5</strong> / 17 (29.4%)</td><td class='num'>194 月</td><td class='num'><strong>+6.3%</strong> <span class='micro'>(基线 +5.4%)</span></td><td class='num'>57.7% <span class='micro'>(基线 56.7%)</span></td><td class='num'>8.8% <span class='micro'>(基线 11.3%)</span></td></tr><tr class=''><td><strong>C-B4</strong> PPI 同比未处于连续回落</td><td class='num'>25 段</td><td class='num'><strong>7</strong> / 25 (28.0%)</td><td class='num'>183 月</td><td class='num'><strong>+2.4%</strong> <span class='micro'>(基线 +0.7%)</span></td><td class='num'>53.0% <span class='micro'>(基线 50.5%)</span></td><td class='num'>15.3% <span class='micro'>(基线 13.2%)</span></td></tr><tr class=''><td><strong>C-T1</strong> 10Y 长端国债利率未处于下行趋势</td><td class='num'>23 段</td><td class='num'><strong>7</strong> / 23 (30.4%)</td><td class='num'>197 月</td><td class='num'><strong>-2.0%</strong> <span class='micro'>(基线 +2.4%)</span></td><td class='num'>46.7% <span class='micro'>(基线 53.0%)</span></td><td class='num'>14.7% <span class='micro'>(基线 12.0%)</span></td></tr><tr class=''><td><strong>C-T2</strong> 钱链已转入收紧，或工业品价格 PPI 连续回落</td><td class='num'>16 段</td><td class='num'><strong>6</strong> / 16 (37.5%)</td><td class='num'>193 月</td><td class='num'><strong>-3.0%</strong> <span class='micro'>(基线 +0.7%)</span></td><td class='num'>42.5% <span class='micro'>(基线 50.5%)</span></td><td class='num'>17.1% <span class='micro'>(基线 13.2%)</span></td></tr>
+          <tr class="sec-sep"><td colspan="7">第二层估值旁注参照</td></tr>
+          <tr class='row-ref'><td><strong>REF-V-BOT</strong> 上证平均 PE 近 60 月分位 ≤ 35%（第二层估值旁注，非第一层）</td><td class='num'>10 段</td><td class='num'><strong>7</strong> / 10 (70.0%)</td><td class='num'>154 月</td><td class='num'><strong>+10.0%</strong> <span class='micro'>(基线 +1.6%)</span></td><td class='num'>64.3% <span class='micro'>(基线 52.6%)</span></td><td class='num'>3.2% <span class='micro'>(基线 11.8%)</span></td></tr><tr class='row-ref'><td><strong>REF-V-TOP</strong> 上证平均 PE 近 60 月分位 &gt; 35%（非低估 · 第二层估值旁注）</td><td class='num'>10 段</td><td class='num'><strong>6</strong> / 10 (60.0%)</td><td class='num'>133 月</td><td class='num'><strong>-7.3%</strong> <span class='micro'>(基线 +1.6%)</span></td><td class='num'>39.1% <span class='micro'>(基线 52.6%)</span></td><td class='num'>21.8% <span class='micro'>(基线 11.8%)</span></td></tr>
+        </tbody>
+      </table>
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>四、两项强制统计声明与仓库既有历史证据并列引用</h2>
+    <div class="warn-box">
+      <strong>1. 多重比较声明（第六节强制 · 同口径对照）：</strong><br/>
+      • <strong>送检 5 项同口径</strong>：按 95% 分位纯随机预期冒出 <strong>0.25</strong> 个强共性，实测得 <strong>0</strong> 个。<br/>
+      • <strong>完整 1,088 项搜索空间同口径</strong>：第一层 9 轴 + 2 汇总共 <strong>48</strong> 个原子谓词、<strong>1088</strong> 个单轴及两轴 OR 表达式（其中底 381 项、顶 443 项满足至多 1 例外）。对全部 <strong>1088</strong> 项逐一跑穷举循环平移，达到 ≥95% 分位的合计仅 <strong>9</strong> 项（底 6、顶 3），其中方向与 4.2 节经济机制一致的仅 <strong>1</strong> 项（均依赖仅覆盖 6 轮且易闪烁的汇率轴 <code>X2</code>），远低于随机预期 <strong>54.4</strong> 项。这证明并非因为只选了 5 项才得 0，而是第一层完整搜索空间内本就不存在稳健强共性。<br/>
+      • <strong>第二层估值线索去重与内生性提醒</strong>：<code>REF-V-BOT</code>（V=有利）与 <code>REF-V-TOP</code>（V≠有利）互为补集，属同一事实；且因拐点由价格极值定义、PE 主要受价格驱动，纯价格对照（“上证收盘处于近 5 年最低 35%”）在底部亦达 <strong>5/8</strong>、顶部 <strong>0/7</strong>、基准率 34.7%、循环平移分位 <strong>94.1%</strong>。因此估值旁注仅定性为“第二层线索”，须在第二层单独设计相对纯价格基线的检验，不得沿用本次回溯结果。
+    </div>
+    <div class="warn-box">
+      <strong>2. 无样本外声明（第六节强制）：</strong><br/>
+      第二步检验与第一步观察使用完全相同的 2000–2026 历史数据。循环平移只能筛掉靠高基准率就能解释的假共性，不能证明任何弱共性在未来依然成立。真正的样本外检验只能靠往后持续跟踪——<strong>沪深 300 自 2026-06 高点起的当前回撤是第一个实时跟踪案例</strong>。
+    </div>
+    <div class="info-box">
+      <strong>3. 仓库既有历史证据并列引用（2.2 节强制）与四处读数保留：</strong><br/>
+      • <code>core/registry.py:632</code> 记录 V3 曾在 <code>2012–2019</code> 对 <code>M1-M2</code>、社融/信贷、<code>10Y 国债</code> 做过底部方向预测检验，三项均未通过并已冻结（<code>direction_enabled = False</code>）。本研究从“以果溯因必要条件”反向检验 27 年全周期，同样得到第一层 0 项强共性，两套路径结论高度互证。<br/>
+      • 现役 V4「衰退式宽货币」象限（<code>core/v4_longmoney.py:814-853</code>）在 <code>2012–2019</code> 占比 0%、且未加防抖（中位 7 天），与本研究结论一致，不可直接当作硬择时闸门。<br/>
+      • 四处细节保留：① <code>T8</code> 的 <code>L1=有利</code> 依赖 250 日记忆（距末次 LPR 下调已近 10 个月）；② <code>B3</code> 的 <code>E1=有利</code> 属月度发布滞后；③ <code>T3</code> 的 <code>E1=不利</code> 仅源于 -0.2 至 -0.5pp 微幅波动（无死区）；④ <code>X1/X2</code> 中位持续仅 2–3 日，单点易闪烁。
+    </div>
+  </div>
+
+  <div class="card">
+    <h2>五、第一层对投资的指导表达（严格限定第七节四种句式）</h2>
+    <div class='sent-box'><span class='sent-tag'>无信息句（总结论）</span> 经 1,000 次有效区间循环平移与顶底对照检验，送检的 5 项第一层候选共性中 0 项达到强共性门槛（弱共性 4 项、无共性 1 项）。第一层（环境层）各项宏观指标与 A 股主要拐点没有达到硬必要条件标准的稳定关系，不作买卖或仓位判断依据，仅作背景描述。</div><div class='sent-box'><span class='sent-tag'>性质句（当前背景描述）</span> 截至 2026-12-11，钱的链条处于「源头中性」（源头中性(L4:不利/L5:中性)；L1 源头为中性（近 250 交易日无新全面升降息/降准），L4 新增贷款 12M 滚动同比 -22.5%（深收缩），L2 银行间同期限利差 +9.4bp（偏松）），盈利环境处于「无方向」（PPI 3M 变动 +2.2pp（回升） vs PMI 49.4（收缩下行））。环境层目前无明确单向推力，位置交由第二层评估（当前上证 PE 近 60 月分位 80.0%（高估≥65%）），短期节奏交由第三层。</div><div class='sent-box'><span class='sent-tag'>无信息句（单项落档）</span> C-B3（政策源头已放松，或官方制造业 PMI 扩张上行）评定为「弱共性」（命中 7/7，但全样本基准率 77.0%、循环平移分位 87.6%、另一侧命中 5/6），不作硬排除依据。</div><div class='sent-box'><span class='sent-tag'>无信息句（单项落档）</span> C-B4（PPI 同比未处于连续回落）评定为「弱共性」（命中 7/8，但全样本基准率 60.5%、循环平移分位 88.6%、另一侧命中 2/8），不作硬排除依据。</div><div class='sent-box'><span class='sent-tag'>无信息句（单项落档）</span> C-T1（10Y 长端国债利率未处于下行趋势）评定为「弱共性」（命中 7/7，但全样本基准率 70.4%、循环平移分位 91.7%、另一侧命中 3/8），不作硬排除依据。</div><div class='sent-box'><span class='sent-tag'>无信息句（单项落档）</span> C-T2（钱链已转入收紧，或工业品价格 PPI 连续回落）评定为「弱共性」（命中 7/8，但全样本基准率 59.9%、循环平移分位 89.5%、另一侧命中 4/8），不作硬排除依据。</div><div class='sent-box'><span class='sent-tag'>无信息句（单项落档）</span> C-B1（钱链已离开收紧，或盈利环境已向上）评定为「无共性」（命中 7/8，但全样本基准率 86.5%、循环平移分位 25.9%、另一侧命中 5/8），不作硬排除依据。</div>
+    <h3>伴随现象表（4.5 节：可帮辨认周期所处相位，严禁进入排除清单）</h3>
+    <div class="tbl-wrap"><table><thead><tr><th>场景</th><th>伴随状态</th><th>观察计数</th><th>在因果链中的位置</th></tr></thead><tbody><tr><td><strong>熊转牛（底部）</strong></td><td>L5 = 不利（M1 同比连续回落）</td><td>6/8（例外：B5、B6）</td><td class='small'>因果链下游滞后印记：反映熊市末期企业活期资金仍冻结，通常在底部之后 +120 日才随宽货币转为回升，非牛市成因。</td></tr><tr><td><strong>熊转牛（底部）</strong></td><td>L4 ≠ 有利（信贷未扩张）</td><td>5/8（2000–2011 全部未扩张；2012–2026 仅 B8 不利）</td><td class='small'>传导中段滞后印记：宽货币到实体信用扩张存在时滞，衰退底（B3、B8）钱先淤积在银行间，不可把信贷收缩当作利多成因。</td></tr><tr><td><strong>牛转熊（顶部）</strong></td><td>E2 ≠ 不利（官方制造业 PMI 收缩下行 0 例）</td><td>6/6（T3–T8 无一例在顶部前出现 PMI 收缩下行）</td><td class='small'>实体景气滞后于股市见顶：牛市往往终结于景气高位与估值/流动性拐点，而非实体经济跌入收缩之后。</td></tr><tr><td><strong>牛转熊（顶部）</strong></td><td>L4 = 有利（信贷仍在扩张）</td><td>5/8（2012–2026 为 3/3：T6/T7/T8 均扩张）</td><td class='small'>信贷总量惯性滞后于股市见顶：股市对边际利率、杠杆政策与估值极值更敏感，信贷深收缩往往发生在熊市中后段。</td></tr><tr><td><strong>牛转熊（顶部）</strong></td><td>X2 ≠ 不利（人民币未贬值，同时底部也达 5/6，顶底通吃）</td><td>顶 6/6（且底 5/6，全样本 78.9%）</td><td class='small'>汇率通常在见顶后的熊市推进期才开始承压贬值，不是牛转熊事前推手，且在底部同样高发，已从候选清单剔除。</td></tr><tr><td><strong>第二层估值旁注（跨层参照）</strong></td><td>底部 V = 有利（7/8，仅 B6 例外）；顶部 V ≠ 有利（7/7，零例低估见顶）</td><td>底 7/8 低估；顶 7/7 非低估（其中 4/7 高估）</td><td class='small'>估值是市场自身位置（第二层）而非外部宏观推动力，按 1.2 节不进第一层候选；但它解释了 T8（环境全绿但估值极端）等反例。</td></tr></tbody></table></div>
+  </div>
+
+  <div class="card">
+    <h2>六、当前实时读数（2026-12-11 · 第一个实时跟踪案例，不计入统计）</h2>
+    <p class="small"><strong>上证指数：</strong>3629.1 ｜ <strong>沪深 300：</strong>3989.75 ｜ <strong>钱的链条：</strong><code>源头中性</code>（源头中性(L4:不利/L5:中性)） ｜ <strong>盈利环境：</strong><code>无方向</code> ｜ <strong>第二层估值旁注 V：</strong><code>不利</code>（近60月分位 80.0%）</p>
+    <p class="small">沪深300自 2026-06-22 阶段高点(5059.7)起，至 2026-11-25 最大回撤 -23.0%，当前(2026-12-11)距高点回撤 -21.1%，尚未达 30% 确认线，不计入样本。</p>
+    <div class="tbl-wrap"><table><thead><tr><th>检验项</th><th>WP4 最终档位</th><th class="num">2026-12-11 状态</th></tr></thead><tbody><tr><td><strong>C-B1</strong> 钱链已离开收紧，或盈利环境已向上</td><td><span class="pill pill-none">无共性</span></td><td class='num'><span class="pill pill-weak">当前成立</span></td></tr><tr><td><strong>C-B3</strong> 政策源头已放松，或官方制造业 PMI 扩张上行</td><td><span class="pill pill-weak">弱共性</span></td><td class='num'><span class="pill pill-none">当前不成立</span></td></tr><tr><td><strong>C-B4</strong> PPI 同比未处于连续回落</td><td><span class="pill pill-weak">弱共性</span></td><td class='num'><span class="pill pill-weak">当前成立</span></td></tr><tr><td><strong>C-T1</strong> 10Y 长端国债利率未处于下行趋势</td><td><span class="pill pill-weak">弱共性</span></td><td class='num'><span class="pill pill-weak">当前成立</span></td></tr><tr><td><strong>C-T2</strong> 钱链已转入收紧，或工业品价格 PPI 连续回落</td><td><span class="pill pill-weak">弱共性</span></td><td class='num'><span class="pill pill-none">当前不成立</span></td></tr><tr><td><strong>REF-V-BOT</strong> 上证平均 PE 近 60 月分位 ≤ 35%（第二层估值旁注，非第一层）</td><td><span class="pill pill-clue">第二层线索（含价格内生性）</span></td><td class='num'><span class="pill pill-none">当前不成立</span></td></tr><tr><td><strong>REF-V-TOP</strong> 上证平均 PE 近 60 月分位 &gt; 35%（非低估 · 第二层估值旁注）</td><td><span class="pill pill-clue">第二层线索（含价格内生性）</span></td><td class='num'><span class="pill pill-weak">当前成立</span></td></tr></tbody></table></div>
+  </div>
+</div>
+</body>
+</html>
