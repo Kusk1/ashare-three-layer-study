@@ -1,0 +1,699 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>第 3 站（2008末–2012末）｜A 股七轮牛熊周期深度解剖</title>
+<style>
+:root {
+  --bg: #f5f6f8;
+  --card: #ffffff;
+  --fg: #1e293b;
+  --muted: #64748b;
+  --border: #e2e8f0;
+  --accent: #1e3a5f;
+  --up: #c62828;
+  --up-bg: #fef2f2;
+  --dn: #15803d;
+  --dn-bg: #f0fdf4;
+  --good: #0f766e;
+  --good-bg: #f0fdfa;
+  --bad: #7e22ce;
+  --bad-bg: #faf5ff;
+  --warn: #b45309;
+  --warn-bg: #fffbeb;
+}
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--fg);
+  font: 15.5px/1.78 -apple-system, BlinkMacSystemFont, "PingFang SC", "Hiragino Sans GB", "Noto Sans SC", "Microsoft YaHei", sans-serif;
+  -webkit-font-smoothing: antialiased;
+}
+.layout {
+  display: grid;
+  grid-template-columns: 236px minmax(0, 1fr);
+  max-width: 1280px;
+  margin: 0 auto;
+  gap: 28px;
+  padding: 24px 24px 80px;
+}
+@media (max-width: 1020px) {
+  .layout { grid-template-columns: 1fr; padding: 16px 14px 60px; }
+  .sidebar { position: static !important; max-height: none !important; }
+  .toc-list { display: flex; flex-wrap: wrap; gap: 6px; }
+  .toc-list a { border-left: none !important; background: #fff; border: 1px solid var(--border); border-radius: 16px; padding: 4px 10px !important; }
+}
+.sidebar {
+  position: sticky;
+  top: 20px;
+  align-self: start;
+  max-height: calc(100vh - 40px);
+  overflow-y: auto;
+  padding-right: 6px;
+}
+.station-nav { display: flex; gap: 5px; margin-bottom: 14px; }
+.station-nav a {
+  flex: 1;
+  text-align: center;
+  font-size: 11.8px;
+  font-weight: 700;
+  padding: 6px 4px;
+  border-radius: 8px;
+  text-decoration: none;
+  border: 1px solid var(--border);
+  background: #fff;
+  color: #475569;
+}
+.station-nav a.cur { background: var(--accent); color: #fff; border-color: var(--accent); }
+.station-nav a:hover:not(.cur) { border-color: var(--accent); color: var(--accent); }
+.side-title { font-size: 12px; font-weight: 700; text-transform: uppercase; letter-spacing: 0.05em; color: var(--muted); margin: 0 0 10px 10px; }
+.toc-list { list-style: none; margin: 0; padding: 0; }
+.toc-list a {
+  display: block;
+  padding: 6px 10px;
+  font-size: 13.4px;
+  line-height: 1.45;
+  color: #475569;
+  text-decoration: none;
+  border-left: 2px solid transparent;
+  border-radius: 0 6px 6px 0;
+  transition: all 0.15s;
+}
+.toc-list a:hover { color: var(--accent); background: #eef2f6; }
+.toc-list a.active { color: var(--accent); font-weight: 700; border-left-color: var(--accent); background: #e8eef5; }
+.side-meta { margin-top: 18px; padding: 12px; background: var(--card); border: 1px solid var(--border); border-radius: 8px; font-size: 12px; color: var(--muted); line-height: 1.6; }
+main { min-width: 0; }
+.hero { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 26px 28px; margin-bottom: 22px; box-shadow: 0 1px 3px rgba(15, 23, 42, 0.04); }
+.kicker-row { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 10px; }
+.pill { display: inline-block; font-size: 12px; font-weight: 600; padding: 2px 10px; border-radius: 99px; background: #e8eef5; color: var(--accent); }
+.pill.sandbox { background: #fef3c7; color: #92400e; }
+h1 { font-size: 25.5px; line-height: 1.32; margin: 0 0 10px; color: #0f172a; }
+.lead { background: #f8fafc; border-left: 4px solid var(--accent); padding: 14px 18px; border-radius: 0 8px 8px 0; font-size: 15.4px; color: #0f172a; margin: 14px 0 18px; }
+.kpi-grid { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 12px; }
+@media (max-width: 780px) { .kpi-grid { grid-template-columns: repeat(2, 1fr); } }
+.kpi { background: #f8fafc; border: 1px solid var(--border); border-radius: 9px; padding: 12px 14px; }
+.kpi-lbl { font-size: 12px; color: var(--muted); font-weight: 600; }
+.kpi-val { font-size: 19.5px; font-weight: 800; margin: 4px 0 2px; font-variant-numeric: tabular-nums; color: #0f172a; }
+.kpi-val.up { color: var(--up); }
+.kpi-val.dn { color: var(--dn); }
+.kpi-sub { font-size: 12px; color: #475569; line-height: 1.45; }
+
+section.chapter { background: var(--card); border: 1px solid var(--border); border-radius: 12px; padding: 24px 28px; margin-bottom: 20px; box-shadow: 0 1px 2px rgba(15, 23, 42, 0.03); }
+.ch-head { display: flex; flex-wrap: wrap; justify-content: space-between; align-items: baseline; gap: 10px; border-bottom: 1px solid var(--border); padding-bottom: 12px; margin-bottom: 16px; }
+h2 { font-size: 20px; margin: 0; color: #0f172a; }
+.ch-q { font-size: 13px; font-weight: 600; color: var(--good); background: var(--good-bg); padding: 3px 10px; border-radius: 6px; }
+h3 { font-size: 16px; margin: 20px 0 8px; color: #1e293b; }
+h4 { font-size: 14.5px; margin: 0 0 8px; color: #1e293b; }
+p { margin: 0 0 12px; }
+ul, ol { margin: 0 0 14px; padding-left: 20px; }
+li { margin-bottom: 6px; }
+
+.callout { padding: 13px 16px; border-radius: 8px; margin: 14px 0; font-size: 14.5px; border: 1px solid var(--border); background: #f8fafc; }
+.callout.warn { background: var(--warn-bg); border-color: #fde68a; border-left: 4px solid var(--warn); }
+.callout.good { background: var(--good-bg); border-color: #99f6e4; border-left: 4px solid var(--good); }
+.callout.bad { background: var(--bad-bg); border-color: #e9d5ff; border-left: 4px solid var(--bad); }
+
+.chart-box { background: #fff; border: 1px solid var(--border); border-radius: 10px; padding: 14px 14px 10px; margin: 16px 0; }
+.svg-chart { width: 100%; height: auto; display: block; }
+.svg-chart .ax { font-size: 10.8px; fill: #64748b; }
+.svg-chart .ax-bold { font-size: 11px; font-weight: 700; fill: #334155; }
+.chart-cap { font-size: 12.5px; color: var(--muted); margin-top: 8px; line-height: 1.55; }
+
+.tbl-wrap { overflow-x: auto; margin: 12px 0; }
+.tbl-cap { font-size: 13px; font-weight: 700; margin-bottom: 6px; }
+.tbl-cap.up { color: var(--up); }
+.tbl-cap.dn { color: var(--dn); }
+table { width: 100%; border-collapse: collapse; font-size: 13.5px; font-variant-numeric: tabular-nums; }
+th, td { padding: 8px 10px; border-bottom: 1px solid #e9edf2; text-align: left; vertical-align: top; }
+th { background: #f8fafc; color: #334155; font-weight: 700; font-size: 12.5px; border-top: 1px solid var(--border); border-bottom: 1.5px solid #cbd5e1; white-space: nowrap; }
+tbody tr:hover { background: #f8fafc; }
+tr.hl-row td { background: #f1f5f9; }
+tr.hl-good td { background: #f0fdfa; }
+tr.hl-warn td { background: #fffbeb; }
+td.num, th.num { text-align: right; white-space: nowrap; }
+td.mono { font-family: ui-monospace, SFMono-Regular, Menlo, monospace; font-size: 12.5px; white-space: nowrap; }
+.strong { font-weight: 700; }
+.up { color: var(--up); }
+.dn { color: var(--dn); }
+.s-note { font-size: 11.5px; color: var(--muted); font-weight: 400; }
+
+.st { display: inline-block; font-size: 11.5px; font-weight: 600; padding: 1px 7px; border-radius: 5px; white-space: nowrap; }
+.st-good { background: var(--good-bg); color: var(--good); border: 1px solid #99f6e4; }
+.st-bad { background: var(--bad-bg); color: var(--bad); border: 1px solid #e9d5ff; }
+.st-warn { background: var(--warn-bg); color: var(--warn); border: 1px solid #fde68a; }
+.st-neu { background: #f1f5f9; color: #475569; border: 1px solid #cbd5e1; }
+.st-na { background: #fff; color: #94a3b8; border: 1px dashed #cbd5e1; }
+
+.ev { display: inline-block; font-size: 11px; font-weight: 600; padding: 0px 5px; border-radius: 4px; vertical-align: 1px; margin-left: 3px; }
+.ev-A { background: #e0f2fe; color: #0369a1; }
+.ev-B { background: #f1f5f9; color: #475569; }
+.ev-C { background: #fef3c7; color: #92400e; }
+
+.tabs { display: flex; flex-wrap: wrap; gap: 6px; margin: 12px 0 14px; border-bottom: 1px solid var(--border); padding-bottom: 10px; }
+.tab-btn { cursor: pointer; border: 1px solid var(--border); background: #f8fafc; color: #475569; font: 13px/1.4 inherit; font-weight: 600; padding: 6px 13px; border-radius: 8px; transition: all 0.15s; }
+.tab-btn:hover { border-color: var(--accent); color: var(--accent); }
+.tab-btn.active { background: var(--accent); color: #fff; border-color: var(--accent); }
+.tab-pane { display: none; }
+.tab-pane.active { display: block; }
+
+.two-col { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 16px; margin: 12px 0; }
+.three-col { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 14px; margin: 12px 0; }
+@media (max-width: 820px) { .two-col, .three-col { grid-template-columns: 1fr; } }
+.mini-card { background: #fafbfc; border: 1px solid var(--border); border-radius: 9px; padding: 14px 16px; margin: 10px 0; }
+.sub-pill { font-size: 11.5px; font-weight: 500; color: var(--muted); margin-left: 6px; }
+
+.verdict-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 14px; }
+@media (max-width: 820px) { .verdict-grid { grid-template-columns: 1fr; } }
+.vcard { background: #f8fafc; border: 1px solid var(--border); border-left: 4px solid var(--accent); border-radius: 8px; padding: 13px 16px; }
+.vcard.v-main { border-left-color: #c62828; background: #fffafa; }
+.vcard.v-chal { border-left-color: #b45309; background: #fffdf5; }
+.vcard.v-rule { border-left-color: #0f766e; background: #f4fbfa; }
+.vcard h4 { font-size: 13.5px; color: #334155; margin: 0 0 6px; text-transform: uppercase; letter-spacing: 0.03em; }
+.vcard p, .vcard li { font-size: 14px; margin-bottom: 5px; }
+.chk-y { color: var(--good); font-weight: 800; }
+.chk-n { color: var(--bad); font-weight: 800; }
+.chk-p { color: var(--warn); font-weight: 800; }
+</style>
+</head>
+<body>
+<style id="tl-site-bar-style">.tl-site-bar{position:relative;z-index:999;background:#0f2540;color:#e2e8f0;font:13px/1.4 -apple-system,BlinkMacSystemFont,'PingFang SC','Noto Sans SC',sans-serif;border-bottom:1px solid rgba(255,255,255,.12);}.tl-site-bar-in{max-width:1380px;margin:0 auto;padding:8px 18px;display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:8px 14px;}.tl-sb-home{color:#fff !important;text-decoration:none !important;font-weight:700;display:inline-flex;align-items:center;gap:6px;padding:4px 10px;border-radius:6px;background:rgba(255,255,255,.12);white-space:nowrap;}.tl-sb-home:hover{background:rgba(255,255,255,.22);}.tl-sb-links{display:flex;flex-wrap:wrap;align-items:center;gap:6px;}.tl-sb-sep{color:rgba(255,255,255,.32);margin:0 2px;user-select:none;}.tl-sb-pill{color:#cbd5e1 !important;text-decoration:none !important;padding:3px 9px;border-radius:999px;border:1px solid rgba(255,255,255,.16);font-size:12px;white-space:nowrap;}.tl-sb-pill:hover{color:#fff !important;border-color:rgba(255,255,255,.45);background:rgba(255,255,255,.08);}.tl-sb-cur{background:#fff !important;color:#0f2540 !important;border-color:#fff !important;font-weight:700;}@media print{.tl-site-bar{display:none !important;}}</style>
+<nav class="tl-site-bar" aria-label="站点导航"><div class="tl-site-bar-in"><a class="tl-sb-home" href="../../index.html">← 返回三层研究总览</a><div class="tl-sb-links"><a class="tl-sb-pill" href="../../cycle_anatomy/station_01/station_01_2001_2005.html">第 1 站 (2001–2005)</a><a class="tl-sb-pill" href="../../cycle_anatomy/station_02/station_02_2005_2008.html">第 2 站 (2005–2008)</a><a class="tl-sb-pill tl-sb-cur" href="../../cycle_anatomy/station_03/station_03_2008_2012.html">第 3 站 (2008末–2012末)</a><span class="tl-sb-sep">|</span><a class="tl-sb-pill" href="../../env_study/report_layer1_env.html">环境层</a><a class="tl-sb-pill" href="../../struct_study/atlas_layer2_struct.html">结构层</a><a class="tl-sb-pill" href="../../macro_mismatch/report_macro_mismatch.html">跨层错配</a></div></div></nav>
+
+<div class="layout">
+  <aside class="sidebar">
+    <div class="station-nav">
+      <a href="../station_01/station_01_2001_2005.html">第1站</a>
+      <a href="../station_02/station_02_2005_2008.html">第2站</a>
+      <a href="#" class="cur">第3站</a>
+    </div>
+    <div class="side-title">第 3 站目录 · 2008末–2012末</div>
+    <ul class="toc-list" id="toc">
+      <li><a href="#sec-base">0. 通用底座与全景图</a></li>
+      <li><a href="#sec-d1">1. 初始条件与宏观矛盾</a></li>
+      <li><a href="#sec-d2">2. 五部门资产负债表与城投</a></li>
+      <li><a href="#sec-d3">3. 货币、9.6万亿信贷与影子银行</a></li>
+      <li><a href="#sec-d4">4. 政策反应与三条监管线</a></li>
+      <li><a href="#sec-d5">5. 股市资金供需：万亿大抽血</a></li>
+      <li><a href="#sec-d6">6. 盈利估值与新旧经济暗线</a></li>
+      <li><a href="#sec-d7">7. 煤飞色舞与12春降准为何败</a></li>
+      <li><a href="#sec-d8">8. 海外镜像：滞胀折返vs美股</a></li>
+      <li><a href="#sec-verdict">9. 本站《主因裁决卡》</a></li>
+      <li><a href="#sec-cross3">★ 前三站总复盘：陷阱与共性</a></li>
+    </ul>
+    <div class="side-meta">
+      <div><strong>研究进度：</strong>第 3 / 7 站（正序）</div>
+      <div><strong>主指数：</strong>沪深 300（并列上证/创业板）</div>
+      <div><strong>个股核验：</strong>99.9% 历史时点覆盖</div>
+      <div><strong>生成时间：</strong>2026-12-21 17:33</div>
+      <div style="margin-top:6px;">
+        <span class="ev ev-A">A</span>当期原件/官方统计<br>
+        <span class="ev ev-B">B</span>年鉴/代理发布日<br>
+        <span class="ev ev-C">C</span>历史重建/估算
+      </div>
+    </div>
+  </aside>
+
+  <main>
+    <header class="hero">
+      <div class="kicker-row">
+        <span class="pill">第 3 站 · 2008末–2012末</span>
+        <span class="pill">冻结拐点 B3 → T4 → B4 → T5 → B5</span>
+        <span class="pill sandbox">独立研究层 · 附前三站(2001–2012)横向总复盘</span>
+      </div>
+      <h1>为什么首次刺激 9 个月翻倍，随后三年（哪怕 2010 GDP 10.3%、2012 降准降息）却把估值杀穿 2008 海啸底？</h1>
+      <div class="lead">
+        <strong>一句话穿透第 3 站：</strong>上半场（<code>B3→T4</code>，+132.7%）是 A 股史上最纯粹的<strong>“零 IPO 抽血 + 9.59 万亿天量信贷水牛”</strong>（PPI -8.2% 深通缩，84% 涨幅靠拔估值）；下半场（<code>T4→B5</code>，长达 810 个交易日跌 -44.3%）则是<strong>四万亿三大后遗症的总清算</strong>——① 2010–11 通胀反噬（CPI 6.5%）逼出 <strong>12 次提准至 21.5% 极限 + 5 次加息 + 地产国十条</strong>；② 2011–12 暴露 <strong>10.71 万亿地方融资平台债务与重工业全面产能过剩（PPI 转负）</strong>，市场因恐惧银行坏账将沪深 300 PE 杀至 <strong>9.62 倍</strong>（比 2008 雷曼破产还低 28%！）；③ <strong>四年近 2.9 万亿股权融资抽血（2010 破万亿、新股 +866 家）撞上公募 2.5 万亿零增长存量池</strong>。然而在旧经济权重泥潭的水面下，<strong>消费医药与苹果链/安防电子（茅台、格力、白药、歌尔、大华）已悄然完成历史级换代</strong>。
+      </div>
+      <div class="kpi-grid">
+        <div class="kpi">
+          <div class="kpi-lbl">四万亿脉冲牛 B3→T4</div>
+          <div class="kpi-val up">+132.7%</div>
+          <div class="kpi-sub">183日；09年信贷 9.59 万亿，99.9%个股普涨<span class="ev ev-A">A</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">三年漫长熊市 T4→B5</div>
+          <div class="kpi-val dn">-44.3% <span style="font-size:13px;font-weight:600">PE 9.6x</span></div>
+          <div class="kpi-sub">810日；估值击穿08海啸底(13.4x)低28%<span class="ev ev-B">B</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">万亿抽血 vs 存量公募</div>
+          <div class="kpi-val">1.01 万亿/10年</div>
+          <div class="kpi-sub">4年新股+866家(创355)；公募卡在2.5万亿<span class="ev ev-A">A</span></div>
+        </div>
+        <div class="kpi">
+          <div class="kpi-lbl">水面下的结构暗线</div>
+          <div class="kpi-val up">21.9% 逆势涨</div>
+          <div class="kpi-sub">09.8–12.12熊市大华+573%、歌尔+510%、茅台登顶<span class="ev ev-C">C</span></div>
+        </div>
+      </div>
+    </header>
+
+    <!-- 0. BASE -->
+    <section class="chapter" id="sec-base">
+      <div class="ch-head">
+        <h2>0. 通用底座：2008末–2012末 全景走势、第二层早期衔接与证据审计</h2>
+        <span class="ch-q">衔接第一层与 2012 第二层早期读数</span>
+      </div>
+      <div class="chart-box">
+        <svg viewBox="0 0 980 532" class="svg-chart" role="img" aria-label="2008末至2012末沪深300与创业板指全景及第一层色带"><rect x="62" y="50" width="870" height="242" fill="#fafbfc" stroke="#e2e8f0"/><rect x="245.6" y="51" width="54.2" height="240" fill="#fef3c7" opacity="0.72"/><rect x="417.4" y="51" width="69.4" height="240" fill="#fde8e8" opacity="0.72"/><rect x="728.0" y="51" width="65.2" height="240" fill="#fef3c7" opacity="0.72"/><line x1="62" y1="276.7" x2="932" y2="276.7" stroke="#e9edf2"/><text x="55" y="280.2" class="ax" text-anchor="end">1600</text><line x1="62" y1="223.6" x2="932" y2="223.6" stroke="#e9edf2"/><text x="55" y="227.1" class="ax" text-anchor="end">2000</text><line x1="62" y1="170.5" x2="932" y2="170.5" stroke="#e9edf2"/><text x="55" y="174.0" class="ax" text-anchor="end">2500</text><line x1="62" y1="119.4" x2="932" y2="119.4" stroke="#e9edf2"/><text x="55" y="122.9" class="ax" text-anchor="end">3100</text><line x1="62" y1="71.0" x2="932" y2="71.0" stroke="#e9edf2"/><text x="55" y="74.5" class="ax" text-anchor="end">3800</text><text x="938" y="271.3" class="ax" fill="#d97706" text-anchor="start">600</text><text x="938" y="180.6" class="ax" fill="#d97706" text-anchor="start">900</text><text x="938" y="89.8" class="ax" fill="#d97706" text-anchor="start">1200</text><line x1="109.4" y1="50" x2="109.4" y2="292" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="113.4" y="307" class="ax-bold">2009</text><line x1="315.9" y1="50" x2="315.9" y2="292" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="319.9" y="307" class="ax-bold">2010</text><line x1="520.7" y1="50" x2="520.7" y2="292" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="524.7" y="307" class="ax-bold">2011</text><line x1="727.2" y1="50" x2="727.2" y2="292" stroke="#e2e8f0" stroke-dasharray="3,3"/><text x="731.2" y="307" class="ax-bold">2012</text><line x1="77.2" y1="50" x2="77.2" y2="292" stroke="#0f766e" stroke-dasharray="2,3" stroke-width="1.05" opacity="0.72"/><text x="91.2" y="40" font-size="10.1" font-weight="600" fill="#0f766e" text-anchor="middle">08.11 四万亿</text><line x1="226.2" y1="50" x2="226.2" y2="292" stroke="#7e22ce" stroke-dasharray="2,3" stroke-width="1.05" opacity="0.72"/><text x="226.2" y="20" font-size="10.1" font-weight="600" fill="#7e22ce" text-anchor="middle">09.7 动态微调+中建IPO</text><line x1="277.8" y1="50" x2="277.8" y2="292" stroke="#d97706" stroke-dasharray="2,3" stroke-width="1.05" opacity="0.72"/><text x="289.8" y="40" font-size="10.1" font-weight="600" fill="#d97706" text-anchor="middle">09.10 创业板开板</text><line x1="374.3" y1="50" x2="374.3" y2="292" stroke="#7e22ce" stroke-dasharray="2,3" stroke-width="1.05" opacity="0.72"/><text x="370.3" y="20" font-size="10.1" font-weight="600" fill="#7e22ce" text-anchor="middle">10.4 地产国十条</text><line x1="475.8" y1="50" x2="475.8" y2="292" stroke="#7e22ce" stroke-dasharray="2,3" stroke-width="1.05" opacity="0.72"/><text x="485.8" y="40" font-size="10.1" font-weight="600" fill="#7e22ce" text-anchor="middle">10.10 首加息控通胀</text><line x1="610.4" y1="50" x2="610.4" y2="292" stroke="#7e22ce" stroke-dasharray="2,3" stroke-width="1.05" opacity="0.72"/><text x="610.4" y="20" font-size="10.1" font-weight="600" fill="#7e22ce" text-anchor="middle">11.6 提准至21.5%极值</text><line x1="707.7" y1="50" x2="707.7" y2="292" stroke="#0f766e" stroke-dasharray="2,3" stroke-width="1.05" opacity="0.72"/><text x="701.7" y="40" font-size="10.1" font-weight="600" fill="#0f766e" text-anchor="middle">11.11 首降准</text><line x1="898.1" y1="50" x2="898.1" y2="292" stroke="#0f766e" stroke-dasharray="2,3" stroke-width="1.05" opacity="0.72"/><text x="882.1" y="20" font-size="10.1" font-weight="600" fill="#0f766e" text-anchor="middle">12.11 停IPO止血</text><polyline points="400.5,147.7 402.2,138.4 403.9,126.5 405.6,111.3 407.3,127.2 409.0,134.5 410.7,132.5 412.4,141.9 414.1,173.0 415.8,182.4 417.4,188.5 419.1,174.5 420.8,167.3 422.5,167.6 424.2,179.3 425.9,174.6 427.6,164.6 429.3,158.7 431.0,159.5 432.7,154.3 434.4,148.5 436.1,153.5 437.8,143.4 439.5,148.6 441.1,149.3 442.8,137.7 444.5,138.7 446.2,148.0 447.9,145.3 449.6,152.7 451.3,139.3 453.0,148.1 454.7,135.7 456.4,140.0 458.1,140.2 459.8,133.9 461.5,149.8 463.1,155.2 464.8,166.6 466.5,164.3 468.2,164.2 469.9,162.8 471.6,158.1 473.3,163.7 475.0,148.0 476.7,149.3 478.4,135.0 480.1,137.5 481.8,127.3 483.5,124.1 485.2,129.3 486.8,114.4 488.5,104.0 490.2,121.9 491.9,108.6 493.6,115.7 495.3,93.9 497.0,83.7 498.7,87.5 500.4,91.9 502.1,93.0 503.8,106.1 505.5,98.3 507.2,96.3 508.8,80.7 510.5,78.7 512.2,82.6 513.9,85.8 515.6,103.1 517.3,119.1 519.0,111.3 520.7,99.9 522.4,106.0 524.1,118.4 525.8,119.7 527.5,126.4 529.2,139.0 530.9,140.6 532.5,148.3 534.2,148.1 535.9,140.5 537.6,136.9 539.3,127.5 541.0,120.6 542.7,114.4 544.4,116.4 546.1,120.1 547.8,116.0 549.5,116.6 551.2,119.9 552.9,125.1 554.5,121.1 556.2,118.4 557.9,114.3 559.6,115.9 561.3,121.5 563.0,126.4 564.7,123.2 566.4,131.0 568.1,144.9 569.8,142.2 571.5,145.5 573.2,146.0 574.9,140.5 576.6,143.8 578.2,148.5 579.9,143.6 581.6,154.3 583.3,164.2 585.0,173.2 586.7,175.8 588.4,171.5 590.1,167.6 591.8,174.3 593.5,175.1 595.2,179.8 596.9,184.5 598.6,185.8 600.2,197.9 601.9,196.9 603.6,191.8 605.3,192.9 607.0,193.7 608.7,200.0 610.4,195.7 612.1,204.1 613.8,209.8 615.5,209.9 617.2,197.5 618.9,193.9 620.6,193.4 622.3,184.3 623.9,178.8 625.6,178.6 627.3,179.6 629.0,167.1 630.7,163.1 632.4,167.7 634.1,169.8 635.8,179.3 637.5,171.2 639.2,168.8 640.9,163.3 642.6,171.2 644.3,183.5 645.9,172.4 647.6,164.2 649.3,166.1 651.0,173.3 652.7,166.0 654.4,164.1 656.1,160.7 657.8,170.5 659.5,174.1 661.2,184.7 662.9,179.5 664.6,188.6 666.3,184.4 668.0,190.7 669.6,182.8 671.3,194.1 673.0,198.0 674.7,209.8 676.4,210.3 678.1,202.4 679.8,198.2 681.5,205.3 683.2,213.7 684.9,215.6 686.6,203.9 688.3,197.2 690.0,191.2 691.6,183.8 693.3,183.5 695.0,179.7 696.7,179.7 698.4,170.7 700.1,177.6 701.8,188.2 703.5,187.7 705.2,188.1 706.9,183.0 708.6,191.3 710.3,209.6 712.0,206.5 713.7,207.7 715.3,216.7 717.0,223.5 718.7,209.3 720.4,219.0 722.1,219.0 723.8,229.3 725.5,232.5 727.2,235.4 728.9,246.9 730.6,232.6 732.3,234.6 734.0,257.5 735.7,260.3 737.4,253.8 739.0,253.1 740.7,248.0 742.4,241.6 744.1,239.9 745.8,237.9 747.5,233.8 749.2,230.9 750.9,231.2 752.6,219.5 754.3,218.7 756.0,223.1 757.7,224.5 759.4,219.6 761.0,222.6 762.7,214.0 764.4,209.6 766.1,223.5 767.8,213.5 769.5,221.9 771.2,226.1 772.9,226.7 774.6,242.4 776.3,238.2 778.0,240.7 779.7,238.0 781.4,231.8 783.1,234.8 784.7,230.0 786.4,240.4 788.1,242.8 789.8,242.0 791.5,237.8 793.2,227.6 794.9,231.7 796.6,231.2 798.3,231.5 800.0,232.7 801.7,236.1 803.4,233.6 805.1,236.7 806.7,231.4 808.4,227.1 810.1,232.4 811.8,232.9 813.5,233.3 815.2,226.9 816.9,225.2 818.6,221.5 820.3,222.9 822.0,231.3 823.7,231.8 825.4,229.5 827.1,224.3 828.8,230.2 830.4,230.8 832.1,231.7 833.8,229.7 835.5,238.5 837.2,234.8 838.9,236.2 840.6,235.0 842.3,236.5 844.0,244.5 845.7,240.3 847.4,228.3 849.1,228.5 850.8,224.5 852.4,226.6 854.1,230.4 855.8,228.2 857.5,223.4 859.2,227.5 860.9,229.2 862.6,236.3 864.3,230.3 866.0,228.3 867.7,219.6 869.4,218.9 871.1,222.5 872.8,230.2 874.5,229.0 876.1,240.2 877.8,242.9 879.5,244.5 881.2,240.3 882.9,230.9 884.6,234.9 886.3,235.9 888.0,231.3 889.7,230.2 891.4,235.2 893.1,242.0 894.8,240.7 896.5,237.0 898.1,239.7 899.8,240.7 901.5,245.8 903.2,247.4 904.9,249.9 906.6,250.6 908.3,249.6 910.0,252.2 911.7,262.9 913.4,266.8 915.1,269.7 916.8,260.3 918.5,256.5 920.2,255.3 921.8,258.1 923.5,252.8 925.2,252.0 926.9,247.2 928.6,239.3 930.3,237.7 932.0,233.4" fill="none" stroke="#d97706" stroke-width="1.6" stroke-dasharray="4,2" opacity="0.88"/><polyline points="62.0,234.0 63.7,244.3 65.4,238.1 67.1,244.1 68.8,268.7 70.5,268.2 72.2,267.4 73.8,272.6 75.5,269.4 77.2,248.4 78.9,248.4 80.6,230.4 82.3,243.4 84.0,231.8 85.7,243.7 87.4,243.0 89.1,244.7 90.8,239.7 92.5,225.6 94.2,212.5 95.9,212.4 97.5,228.3 99.2,224.2 100.9,218.3 102.6,221.5 104.3,237.4 106.0,240.6 107.7,244.3 109.4,237.9 111.1,231.9 112.8,233.5 114.5,238.8 116.2,229.0 117.9,222.1 119.5,221.0 121.2,219.7 122.9,211.0 124.6,206.3 126.3,190.7 128.0,187.2 129.7,180.3 131.4,181.7 133.1,190.5 134.8,179.2 136.5,189.9 138.2,207.4 139.9,207.3 141.6,189.8 143.2,200.6 144.9,198.7 146.6,200.3 148.3,188.0 150.0,182.0 151.7,176.4 153.4,180.1 155.1,170.6 156.8,169.8 158.5,163.4 160.2,163.3 161.9,168.8 163.6,156.1 165.2,153.4 166.9,156.6 168.6,154.4 170.3,161.8 172.0,169.3 173.7,160.7 175.4,151.0 177.1,146.6 178.8,144.5 180.5,144.5 182.2,144.2 183.9,142.7 185.6,142.5 187.3,148.7 188.9,150.5 190.6,138.7 192.3,132.0 194.0,132.0 195.7,130.3 197.4,130.2 199.1,129.9 200.8,126.3 202.5,120.9 204.2,120.6 205.9,118.0 207.6,113.3 209.3,109.0 210.9,102.6 212.6,101.6 214.3,97.7 216.0,100.1 217.7,91.0 219.4,89.2 221.1,87.8 222.8,80.4 224.5,74.5 226.2,86.6 227.9,75.1 229.6,71.8 231.3,79.7 233.0,87.5 234.6,97.6 236.3,101.3 238.0,113.9 239.7,116.0 241.4,109.6 243.1,113.9 244.8,123.5 246.5,139.9 248.2,123.1 249.9,119.0 251.6,112.2 253.3,109.0 255.0,104.3 256.6,103.1 258.3,111.2 260.0,122.5 261.7,122.6 263.4,129.4 265.1,114.5 266.8,111.9 268.5,108.9 270.2,102.4 271.9,99.6 273.6,96.5 275.3,103.4 277.0,108.3 278.7,97.9 280.3,93.7 282.0,91.7 283.7,90.3 285.4,90.5 287.1,82.1 288.8,81.8 290.5,81.8 292.2,87.3 293.9,91.5 295.6,89.7 297.3,84.0 299.0,81.0 300.7,82.2 302.4,85.3 304.0,83.0 305.7,86.4 307.4,98.0 309.1,104.1 310.8,94.7 312.5,92.0 314.2,86.5 315.9,88.1 317.6,87.7 319.3,91.9 321.0,88.1 322.7,92.6 324.4,90.5 326.0,97.8 327.7,99.8 329.4,108.7 331.1,111.3 332.8,115.4 334.5,109.5 336.2,115.3 337.9,114.1 339.6,110.3 341.3,109.4 343.0,108.5 344.7,105.8 346.4,103.7 348.1,108.1 349.7,105.5 351.4,106.0 353.1,109.4 354.8,111.5 356.5,106.9 358.2,104.3 359.9,106.2 361.6,106.3 363.3,99.7 365.0,98.0 366.7,97.0 368.4,101.2 370.1,100.8 371.7,97.1 373.4,100.5 375.1,113.8 376.8,111.7 378.5,113.9 380.2,119.6 381.9,121.9 383.6,124.3 385.3,140.5 387.0,143.5 388.7,136.3 390.4,150.9 392.1,146.8 393.8,146.2 395.4,142.4 397.1,138.5 398.8,145.9 400.5,147.2 402.2,148.3 403.9,152.3 405.6,147.9 407.3,148.5 409.0,145.2 410.7,147.1 412.4,149.0 414.1,161.9 415.8,168.1 417.4,169.3 419.1,163.0 420.8,156.9 422.5,158.1 424.2,160.4 425.9,153.8 427.6,148.1 429.3,144.2 431.0,143.9 432.7,137.0 434.4,133.8 436.1,137.2 437.8,135.4 439.5,140.8 441.1,142.2 442.8,133.4 444.5,132.2 446.2,135.4 447.9,134.3 449.6,139.4 451.3,134.0 453.0,136.5 454.7,133.6 456.4,128.5 458.1,133.1 459.8,130.2 461.5,134.1 463.1,138.4 464.8,138.7 466.5,136.8 468.2,132.3 469.9,116.9 471.6,110.5 473.3,102.5 475.0,99.1 476.7,99.2 478.4,91.8 480.1,97.1 481.8,98.8 483.5,93.0 485.2,91.8 486.8,87.2 488.5,90.6 490.2,105.1 491.9,114.1 493.6,115.7 495.3,113.9 497.0,113.5 498.7,112.2 500.4,116.5 502.1,115.2 503.8,114.4 505.5,113.9 507.2,114.7 508.8,106.7 510.5,109.6 512.2,113.4 513.9,110.7 515.6,114.6 517.3,123.6 519.0,122.1 520.7,112.6 522.4,114.8 524.1,118.7 525.8,116.1 527.5,120.0 529.2,128.9 530.9,131.6 532.5,130.8 534.2,128.9 535.9,124.3 537.6,121.1 539.3,119.0 541.0,110.4 542.7,108.2 544.4,110.9 546.1,114.5 547.8,112.5 549.5,108.9 551.2,108.6 552.9,106.6 554.5,101.8 556.2,105.9 557.9,107.2 559.6,108.3 561.3,110.7 563.0,110.1 564.7,108.0 566.4,105.2 568.1,107.7 569.8,106.5 571.5,102.7 573.2,102.1 574.9,99.4 576.6,100.3 578.2,104.8 579.9,103.3 581.6,108.2 583.3,111.1 585.0,112.4 586.7,117.2 588.4,117.7 590.1,115.3 591.8,119.2 593.5,119.3 595.2,116.4 596.9,117.7 598.6,125.1 600.2,128.9 601.9,130.8 603.6,126.8 605.3,128.3 607.0,126.5 608.7,130.2 610.4,127.7 612.1,133.8 613.8,137.3 615.5,134.5 617.2,125.0 618.9,123.9 620.6,123.7 622.3,117.7 623.9,118.3 625.6,118.7 627.3,122.7 629.0,118.2 630.7,117.6 632.4,120.0 634.1,121.8 635.8,128.9 637.5,128.7 639.2,128.9 640.9,130.8 642.6,135.4 644.3,143.7 645.9,138.0 647.6,133.8 649.3,136.4 651.0,142.9 652.7,141.8 654.4,134.9 656.1,139.1 657.8,139.6 659.5,143.2 661.2,150.2 662.9,147.3 664.6,150.4 666.3,149.7 668.0,154.1 669.6,146.0 671.3,154.9 673.0,157.8 674.7,162.3 676.4,165.2 678.1,157.1 679.8,156.3 681.5,161.9 683.2,168.6 684.9,163.3 686.6,156.5 688.3,151.4 690.0,152.4 691.6,148.4 693.3,149.1 695.0,147.7 696.7,152.7 698.4,148.3 700.1,155.6 701.8,160.3 703.5,162.7 705.2,164.0 706.9,160.4 708.6,162.7 710.3,168.5 712.0,167.9 713.7,170.2 715.3,178.1 717.0,186.2 718.7,181.8 720.4,186.3 722.1,184.3 723.8,189.8 725.5,189.2 727.2,190.5 728.9,191.3 730.6,175.6 732.3,176.8 734.0,185.7 735.7,178.0 737.4,170.1 739.0,173.9 740.7,171.8 742.4,170.1 744.1,167.9 745.8,167.3 747.5,168.4 749.2,167.1 750.9,166.7 752.6,161.4 754.3,156.8 756.0,155.6 757.7,158.2 759.4,155.5 761.0,160.9 762.7,155.4 764.4,153.9 766.1,162.5 767.8,158.5 769.5,162.3 771.2,165.5 772.9,166.1 774.6,176.0 776.3,169.3 778.0,171.0 779.7,168.6 781.4,163.0 783.1,166.6 784.7,161.6 786.4,160.6 788.1,158.8 789.8,158.8 791.5,153.0 793.2,150.7 794.9,156.0 796.6,157.8 798.3,159.6 800.0,159.9 801.7,162.4 803.4,159.7 805.1,163.7 806.7,156.6 808.4,158.3 810.1,165.0 811.8,165.1 813.5,168.2 815.2,166.7 816.9,164.8 818.6,162.9 820.3,165.6 822.0,174.7 823.7,175.6 825.4,174.2 827.1,173.5 828.8,177.2 830.4,178.6 832.1,177.7 833.8,175.3 835.5,178.8 837.2,177.8 838.9,183.7 840.6,184.2 842.3,185.3 844.0,187.0 845.7,186.8 847.4,181.7 849.1,181.2 850.8,180.3 852.4,184.5 854.1,188.3 855.8,190.2 857.5,190.8 859.2,192.9 860.9,196.8 862.6,199.7 864.3,197.9 866.0,200.9 867.7,188.6 869.4,189.1 871.1,190.5 872.8,194.7 874.5,196.0 876.1,201.0 877.8,199.8 879.5,195.4 881.2,193.5 882.9,187.9 884.6,189.9 886.3,190.5 888.0,186.7 889.7,186.1 891.4,189.5 893.1,195.8 894.8,196.7 896.5,190.6 898.1,190.2 899.8,191.6 901.5,196.5 903.2,199.6 904.9,201.6 906.6,203.6 908.3,201.5 910.0,201.7 911.7,206.3 913.4,210.2 915.1,211.0 916.8,200.1 918.5,195.9 920.2,194.7 921.8,196.4 923.5,183.6 925.2,183.1 926.9,183.0 928.6,175.5 930.3,175.9 932.0,168.4" fill="none" stroke="#1e3a5f" stroke-width="2.1" stroke-linejoin="round"/><circle cx="73.8" cy="272.6" r="4.1" fill="#0f766e" stroke="#fff" stroke-width="1.5"/><text x="97.8" y="264.6" font-size="10.4" font-weight="700" fill="#0f766e" text-anchor="middle">B3 1628</text><circle cx="228.7" cy="71.8" r="4.1" fill="#c62828" stroke="#fff" stroke-width="1.5"/><text x="210.7" y="87.8" font-size="10.4" font-weight="700" fill="#c62828" text-anchor="middle">T4 3787 (+132.7%)</text><circle cx="299.8" cy="79.3" r="4.1" fill="#b45309" stroke="#fff" stroke-width="1.5"/><text x="323.8" y="94.3" font-size="10.4" font-weight="700" fill="#b45309" text-anchor="middle">R1顶 3669</text><circle cx="417.4" cy="169.3" r="4.1" fill="#15803d" stroke="#fff" stroke-width="1.5"/><text x="411.4" y="185.3" font-size="10.4" font-weight="700" fill="#15803d" text-anchor="middle">B4 2513</text><circle cx="486.8" cy="87.2" r="4.1" fill="#c62828" stroke="#fff" stroke-width="1.5"/><text x="500.8" y="78.2" font-size="10.4" font-weight="700" fill="#c62828" text-anchor="middle">T5 3549 (+41.2%)</text><circle cx="728.0" cy="192.8" r="4.1" fill="#b45309" stroke="#fff" stroke-width="1.5"/><text x="710.0" y="208.8" font-size="10.4" font-weight="700" fill="#b45309" text-anchor="middle">12春底 2276</text><circle cx="793.2" cy="150.7" r="4.1" fill="#b45309" stroke="#fff" stroke-width="1.5"/><text x="799.2" y="140.7" font-size="10.4" font-weight="700" fill="#b45309" text-anchor="middle">R3顶 2718</text><circle cx="915.1" cy="211.0" r="4.1" fill="#0f766e" stroke="#fff" stroke-width="1.5"/><text x="871.1" y="226.0" font-size="10.4" font-weight="700" fill="#0f766e" text-anchor="middle">B5 2109 (PE 9.6x!)</text><rect x="70" y="262" width="405" height="22" rx="4" fill="#ffffff" fill-opacity="0.93" stroke="#e2e8f0" stroke-width="0.8"/><line x1="77" y1="273" x2="93" y2="273" stroke="#1e3a5f" stroke-width="2.3"/><text x="97" y="277" font-size="10.2" fill="#334155">沪深300(左)</text><line x1="164" y1="273" x2="180" y2="273" stroke="#d97706" stroke-width="1.8" stroke-dasharray="4,2"/><text x="184" y="277" font-size="10.2" fill="#334155">创业板指(右·10.6起)</text><rect x="290" y="268" width="10" height="10" rx="2" fill="#fef3c7" stroke="#f59e0b" stroke-width="0.6"/><text x="304" y="277" font-size="10.2" fill="#475569">失败反弹(R1,R3)</text><rect x="392" y="268" width="10" height="10" rx="2" fill="#fde8e8" stroke="#ef4444" stroke-width="0.6"/><text x="406" y="277" font-size="10.2" fill="#475569">煤飞色舞(R2)</text><text x="62" y="318" font-size="11.3" font-weight="600" fill="#475569">第一层冻结色带（*L4 自 2010-05-17 起切换为真实贷款流量同比）：注意 2009 快牛 E1 全紫(-8.2%通缩)，2012 降准降息后仍阴跌半年</text><rect x="62" y="326" width="870" height="19" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/><text x="55" y="339.5" class="ax" text-anchor="end">L1 央行源头</text><rect x="62.0" y="327" width="253.9" height="17" fill="#0f766e" opacity="0.85"/><rect x="315.9" y="327" width="5.9" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="321.8" y="327" width="386.8" height="17" fill="#7e22ce" opacity="0.85"/><rect x="708.6" y="327" width="224.3" height="17" fill="#0f766e" opacity="0.85"/><rect x="62" y="351" width="870" height="19" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/><text x="55" y="364.5" class="ax" text-anchor="end">L3 10Y国债</text><rect x="62.0" y="352" width="66.0" height="17" fill="#0f766e" opacity="0.85"/><rect x="128.0" y="352" width="25.4" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="153.4" y="352" width="27.1" height="17" fill="#7e22ce" opacity="0.85"/><rect x="180.5" y="352" width="45.7" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="226.2" y="352" width="100.7" height="17" fill="#7e22ce" opacity="0.85"/><rect x="326.9" y="352" width="19.5" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="346.4" y="352" width="97.3" height="17" fill="#0f766e" opacity="0.85"/><rect x="443.7" y="352" width="35.5" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="479.2" y="352" width="80.4" height="17" fill="#7e22ce" opacity="0.85"/><rect x="559.6" y="352" width="131.2" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="690.8" y="352" width="71.9" height="17" fill="#0f766e" opacity="0.85"/><rect x="762.7" y="352" width="71.1" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="833.8" y="352" width="28.8" height="17" fill="#0f766e" opacity="0.85"/><rect x="862.6" y="352" width="27.9" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="890.5" y="352" width="42.3" height="17" fill="#7e22ce" opacity="0.85"/><rect x="62" y="376" width="870" height="19" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/><text x="55" y="389.5" class="ax" text-anchor="end">L4 信贷扩张*</text><rect x="62.0" y="377" width="55.0" height="17" fill="#7e22ce" opacity="0.85"/><rect x="117.0" y="377" width="13.5" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="130.6" y="377" width="193.8" height="17" fill="#0f766e" opacity="0.85"/><rect x="324.4" y="377" width="16.9" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="341.3" y="377" width="132.9" height="17" fill="#7e22ce" opacity="0.85"/><rect x="474.1" y="377" width="36.4" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="510.5" y="377" width="188.7" height="17" fill="#0f766e" opacity="0.85"/><rect x="699.3" y="377" width="18.6" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="717.9" y="377" width="49.1" height="17" fill="#7e22ce" opacity="0.85"/><rect x="767.0" y="377" width="15.2" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="782.2" y="377" width="150.6" height="17" fill="#0f766e" opacity="0.85"/><line x1="390.4" y1="376" x2="390.4" y2="395" stroke="#0f172a" stroke-width="1.5"/><rect x="62" y="401" width="870" height="19" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/><text x="55" y="414.5" class="ax" text-anchor="end">L5 M1活化</text><rect x="62.0" y="402" width="85.5" height="17" fill="#7e22ce" opacity="0.85"/><rect x="147.5" y="402" width="18.6" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="166.1" y="402" width="207.3" height="17" fill="#0f766e" opacity="0.85"/><rect x="373.4" y="402" width="16.9" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="390.4" y="402" width="120.2" height="17" fill="#7e22ce" opacity="0.85"/><rect x="510.5" y="402" width="17.8" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="528.3" y="402" width="14.4" height="17" fill="#0f766e" opacity="0.85"/><rect x="542.7" y="402" width="16.9" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="559.6" y="402" width="239.5" height="17" fill="#7e22ce" opacity="0.85"/><rect x="799.1" y="402" width="55.0" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="854.1" y="402" width="78.7" height="17" fill="#0f766e" opacity="0.85"/><rect x="62" y="426" width="870" height="19" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/><text x="55" y="439.5" class="ax" text-anchor="end">E1 PPI价格</text><rect x="62.0" y="427" width="19.5" height="17" fill="#0f766e" opacity="0.85"/><rect x="81.5" y="427" width="17.8" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="99.2" y="427" width="170.1" height="17" fill="#7e22ce" opacity="0.85"/><rect x="269.3" y="427" width="17.8" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="287.1" y="427" width="155.7" height="17" fill="#0f766e" opacity="0.85"/><rect x="442.8" y="427" width="19.5" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="462.3" y="427" width="29.6" height="17" fill="#7e22ce" opacity="0.85"/><rect x="491.9" y="427" width="16.1" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="508.0" y="427" width="103.2" height="17" fill="#0f766e" opacity="0.85"/><rect x="611.3" y="427" width="15.2" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="626.5" y="427" width="18.6" height="17" fill="#7e22ce" opacity="0.85"/><rect x="645.1" y="427" width="19.5" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="664.6" y="427" width="16.1" height="17" fill="#0f766e" opacity="0.85"/><rect x="680.6" y="427" width="15.2" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="695.9" y="427" width="206.5" height="17" fill="#7e22ce" opacity="0.85"/><rect x="902.4" y="427" width="16.9" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="919.3" y="427" width="13.5" height="17" fill="#0f766e" opacity="0.85"/><rect x="62" y="451" width="870" height="19" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/><text x="55" y="464.5" class="ax" text-anchor="end">E2 制造业PMI</text><rect x="62.0" y="452" width="11.0" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="73.0" y="452" width="49.9" height="17" fill="#7e22ce" opacity="0.85"/><rect x="122.9" y="452" width="36.4" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="159.3" y="452" width="69.4" height="17" fill="#0f766e" opacity="0.85"/><rect x="228.7" y="452" width="19.5" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="248.2" y="452" width="99.0" height="17" fill="#0f766e" opacity="0.85"/><rect x="347.2" y="452" width="54.2" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="401.4" y="452" width="16.1" height="17" fill="#0f766e" opacity="0.85"/><rect x="417.4" y="452" width="51.6" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="469.1" y="452" width="69.4" height="17" fill="#0f766e" opacity="0.85"/><rect x="538.5" y="452" width="137.9" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="676.4" y="452" width="15.2" height="17" fill="#0f766e" opacity="0.85"/><rect x="691.6" y="452" width="18.6" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="710.3" y="452" width="16.9" height="17" fill="#7e22ce" opacity="0.85"/><rect x="727.2" y="452" width="14.4" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="741.6" y="452" width="68.6" height="17" fill="#0f766e" opacity="0.85"/><rect x="810.1" y="452" width="54.2" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="864.3" y="452" width="33.9" height="17" fill="#7e22ce" opacity="0.85"/><rect x="898.1" y="452" width="34.7" height="17" fill="#0f766e" opacity="0.85"/><rect x="62" y="476" width="870" height="19" fill="#f8fafc" stroke="#e2e8f0" stroke-width="0.8"/><text x="55" y="489.5" class="ax" text-anchor="end">V 上证PE分位</text><rect x="62.0" y="477" width="113.4" height="17" fill="#0f766e" opacity="0.85"/><rect x="175.4" y="477" width="53.3" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="228.7" y="477" width="17.8" height="17" fill="#7e22ce" opacity="0.85"/><rect x="246.5" y="477" width="32.2" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="278.7" y="477" width="104.1" height="17" fill="#7e22ce" opacity="0.85"/><rect x="382.7" y="477" width="33.0" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="415.8" y="477" width="53.3" height="17" fill="#0f766e" opacity="0.85"/><rect x="469.1" y="477" width="134.6" height="17" fill="#cbd5e1" opacity="0.85"/><rect x="603.6" y="477" width="329.2" height="17" fill="#0f766e" opacity="0.85"/></svg>
+        <div class="chart-cap">
+          <strong>读图要点：</strong>① 2008.11–2009.08 快牛期间，<code>E1(PPI)</code> 全程绛紫（-8.2%），是典型的<strong>“盈利未到、信贷先行”</strong>；② 2010 年秋 <strong>R2（B4→T5 煤飞色舞，+41.2%）</strong>虽然涨幅超过 30% 机械线，但下方 <code>L1/L4/L5</code> 钱链全程绛紫收紧，仅存活 82 天即夭折；③ 2011 年底央行首降准后，大盘又阴跌了一整年才在 2012-12-03（<code>B5</code>）见底。
+        </div>
+      </div>
+
+      <div class="tabs" data-tabgroup="base3">
+        <button class="tab-btn active" data-target="b3-tp">冻结拐点偏移状态表</button>
+        <button class="tab-btn" data-target="b3-pol">重大政策与事件精确时点表</button>
+        <button class="tab-btn" data-target="b3-audit">本轮防倒置红线与 2012 第二层衔接</button>
+      </div>
+
+      <div class="tab-pane active" data-group="base3" id="b3-tp">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>冻结拐点</th><th>偏移</th><th>日期</th><th class="num">沪深300</th><th>L1源头</th><th>L3国债</th><th>L4信贷</th><th>L5 M1</th><th>E1 PPI</th><th>E2 PMI</th><th>V分位</th><th>钱的链条</th></tr></thead>
+            <tbody><tr class=''><td></td><td class='mono'>-60d</td><td class='mono'>2008-08-04</td><td class='num strong'>2773.2</td><td><span class='st st-bad'>不利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span><span class='s-note'>(M2代)</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>收紧</span></td></tr><tr class='hl-row'><td><b>2008-11-04 四万亿起点</b></td><td class='mono'>-1d</td><td class='mono'>2008-11-03</td><td class='num strong'>1653.5</td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span><span class='s-note'>(M2代)</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-warn'>淤积</span></td></tr><tr class=''><td></td><td class='mono'>+60d</td><td class='mono'>2009-02-05</td><td class='num strong'>2151.0</td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span><span class='s-note'>(M2代)</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-warn'>淤积</span></td></tr><tr class=''><td></td><td class='mono'>-60d</td><td class='mono'>2009-05-07</td><td class='num strong'>2767.1</td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span><span class='s-note'>(M2代)</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-good'>通畅</span></td></tr><tr class='hl-row'><td><b>2009-08-03 脉冲牛大顶</b></td><td class='mono'>-1d</td><td class='mono'>2009-07-31</td><td class='num strong'>3734.6</td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span><span class='s-note'>(M2代)</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-good'>通畅</span></td></tr><tr class=''><td></td><td class='mono'>+60d</td><td class='mono'>2009-11-03</td><td class='num strong'>3435.4</td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span><span class='s-note'>(M2代)</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>通畅</span></td></tr><tr class=''><td></td><td class='mono'>-60d</td><td class='mono'>2010-04-06</td><td class='num strong'>3405.1</td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span><span class='s-note'>(M2代)</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-bad'>收紧</span></td></tr><tr class='hl-row'><td><b>2010-07-05 煤飞色舞底</b></td><td class='mono'>-1d</td><td class='mono'>2010-07-02</td><td class='num strong'>2534.1</td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>收紧</span></td></tr><tr class=''><td></td><td class='mono'>+60d</td><td class='mono'>2010-09-30</td><td class='num strong'>2935.6</td><td><span class='st st-bad'>不利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>收紧</span></td></tr><tr class=''><td></td><td class='mono'>-60d</td><td class='mono'>2010-08-04</td><td class='num strong'>2876.4</td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>收紧</span></td></tr><tr class='hl-row'><td><b>2010-11-08 煤飞色舞顶</b></td><td class='mono'>-1d</td><td class='mono'>2010-11-05</td><td class='num strong'>3520.8</td><td><span class='st st-bad'>不利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-bad'>收紧</span></td></tr><tr class=''><td></td><td class='mono'>+60d</td><td class='mono'>2011-02-01</td><td class='num strong'>3077.3</td><td><span class='st st-bad'>不利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-bad'>收紧</span></td></tr><tr class=''><td></td><td class='mono'>-60d</td><td class='mono'>2012-09-03</td><td class='num strong'>2228.4</td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>通畅</span></td></tr><tr class='hl-row'><td><b>2012-12-03 1949建国大底</b></td><td class='mono'>-1d</td><td class='mono'>2012-11-30</td><td class='num strong'>2139.7</td><td><span class='st st-good'>有利</span></td><td><span class='st st-bad'>不利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-good'>通畅</span></td></tr><tr class=''><td></td><td class='mono'>+60d</td><td class='mono'>2013-03-07</td><td class='num strong'>2619.5</td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-neu'>中性</span></td><td><span class='st st-good'>有利</span></td><td><span class='st st-warn'>传导中</span></td></tr></tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" data-group="base3" id="b3-pol">
+        <div class="tbl-wrap">
+          <table>
+            <thead><tr><th>日期</th><th>事件与发布主体</th><th>分类</th><th>市场当时反应与机制作用</th></tr></thead>
+            <tbody>
+              <tr><td class="mono">2008-11-09 ~ 12-23</td><td>四万亿投资计划公开；央行 11–12 月再降息两次（累计 -135bp）、降准两次，取消信贷规模硬约束<span class="ev ev-A">A</span></td><td><span class="st st-good">财政+信贷总开闸</span></td><td>2009Q1 新增贷款狂飙 4.58 万亿（接近 2008 全年！），点燃 V 型翻倍快牛。</td></tr>
+              <tr><td class="mono">2009-06-18 ~ 07-29</td><td>IPO 重启（桂林三金、四川成渝，7-29 中国建筑募资 501 亿上市）；7月中旬央行定向发央票惩罚放贷过猛银行并首提“动态微调”<span class="ev ev-A">A</span></td><td><span class="st st-bad">流动性微调+扩容重启</span></td><td>构筑 2009-08-03（T4）见顶的真实事前诱因（早于 8 月 11 日公布 7 月信贷数据）。</td></tr>
+              <tr><td class="mono">2009-10-30</td><td>深圳创业板正式开板，首批 28 家企业集中上市<span class="ev ev-A">A</span></td><td><span class="st st-warn">市场结构历史分水岭</span></td><td>开启新兴成长产业直接融资时代，也拉开四年 +866 家新股扩容序幕。</td></tr>
+              <tr><td class="mono">2010-01-12 / 04-17</td><td>央行三年来首次提准；国务院出台“国十条”（二套首付≥50%、利率≥1.1倍、可停三套贷）；6月国发19号文清理地方融资平台<span class="ev ev-A">A</span></td><td><span class="st st-bad">货币+地产+城投三收紧</span></td><td>终结 R1 跨年反抽，上半年沪深 300 大跌 -31.5% 至 B4；农行 7 月上市募资 685 亿。</td></tr>
+              <tr><td class="mono">2010-10-20 ~ 2011-07</td><td>美联储 QE2 推升大宗商品，国内 CPI 破 4.4%→6.5%；央行 <strong>5 次加息 + 连续提准至 21.5% 极值</strong>；12月货币回归“稳健”；11.1“新国八条”全面限购<span class="ev ev-A">A</span></td><td><span class="st st-bad">抗通胀全面紧缩</span></td><td>82 天截杀“煤飞色舞”（B4→T5），开启 2011 全年股债双杀。</td></tr>
+              <tr><td class="mono">2011-11-30 ~ 2012-07</td><td>欧债危机升级、经济放缓；央行三次降准（11.30、12.2、12.5）+ 两次降息（12.6、12.7）；5月国常会提出“把稳增长放在更加重要位置”<span class="ev ev-A">A</span></td><td><span class="st st-good">货币转向放松</span></td><td>仅催生 R3 春季反弹(+19.4%)，因 PPI 转负杀盈利与地产未松，5–11 月续跌创新低。</td></tr>
+              <tr><td class="mono">2012-05 ~ 11</td><td>证监会召开券商创新大会、银信/基金子公司通道松绑（非标社融起飞）；<strong>2012-11-03 浙江世宝上市后 A 股 IPO 实质暂停逾一年</strong><span class="ev ev-A">A</span></td><td><span class="st st-good">影子信用扩张+IPO止血</span></td><td>钱链在四季度重新打通（M1/社融企稳）+ 抽血冻结，构筑 2012-12-03（B5）真底。</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+
+      <div class="tab-pane" data-group="base3" id="b3-audit">
+        <ul>
+          <li><strong>防倒置红线（2009-08-03 见顶 vs 7 月信贷数据发布日）：</strong>仓库贷款表 `pub_date` 代理为 8 月 15 日，而央行真实公布 2009 年 7 月新增贷款骤降（3,559 亿，较 6 月 1.53 万亿暴跌 77%）是在 <strong>2009 年 8 月 11 日</strong><span class="ev ev-A">A</span>。8 月 3 日市场见顶交易的是 7 月中旬定向惩罚性央票、“动态微调”表态与中国建筑天量 IPO；8 月 11 日数据公布则是随后 20 日暴跌 -25.3% 的确认锤。</li>
+          <li><strong>2012 年第二层结构面板首次衔接（`struct_panel_daily.csv`）：</strong>对比 2012-05-07 失败反弹顶（`顶01`）与 2012-12-03 真底（`B5 / 底02`）：两次沪深 300 股债利差 `S2` 均处于 <strong>92%–99.7%</strong> 极端便宜区，但 5 月时 `S3h`（重要股东）与 `S6`（港股）均为中性、`consensus = 分歧`；而到 <strong>2012-11-30（B5 前一日）</strong>，`S1a/S1b` 估值、`S2` 股债差（99.7% 分位）、`S3h` 重要股东净增持、`S6` 港股趋势已达成 <strong>`4+` 票同向偏多共振</strong>！</li>
+        </ul>
+      </div>
+    </section>
+
+    <!-- D1 -->
+    <section class="chapter" id="sec-d1">
+      <div class="ch-head">
+        <h2>维度 1 · 初始条件与宏观矛盾</h2>
+        <span class="ch-q">外需黄金时代落幕后，靠什么拉增长、又埋下什么雷？</span>
+      </div>
+      <p>2008 年 11 月起点 <code>B3</code> 的最大宏观转折，是驱动第 1、2 站长达七年的<strong>“WTO 出口双顺差外需引擎”在次贷海啸中永久性降速</strong>（经常账户顺差占 GDP 比重从 2007 年 10% 峰值一路滑落至 2012 年的 2.5%）。中国被迫切换为<strong>“基建 + 地产内需投资强刺激”</strong>单引擎硬拉，在迅速把 2010 年 GDP 顶回 10.3% 的同时，只用三年就走完了从<strong>“滞胀过热（2011）”到“重工业产能过剩通缩（2012）”</strong>的全过程。</p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>年份</th><th class="num">实际 GDP</th><th class="num">新增人民币贷款</th><th class="num">社会融资规模</th><th class="num">年末外储(亿美元)</th><th class="num">CPI / PPI 核心轨迹</th></tr></thead>
+          <tbody>
+            <tr class="hl-good"><td class="strong">2009</td><td class="num">8.7%</td><td class="num up strong">9.59 万亿 <span class="s-note">(+95%!)</span></td><td class="num">~13.9 万亿 <span class="s-note">(回溯)</span></td><td class="num">23,992 (+4,532)</td><td>通缩深谷修复（PPI 从 -8.2% 回升，房价暴涨）</td></tr>
+            <tr class="hl-warn"><td class="strong">2010</td><td class="num up strong">10.3%</td><td class="num">7.95 万亿</td><td class="num">~14.0 万亿</td><td class="num">28,473 (+4,481)</td><td>复苏转过热（Q4 CPI 冲破 4.4%→5.1%，大宗疯涨）</td></tr>
+            <tr><td class="strong">2011</td><td class="num">9.2%</td><td class="num">7.47 万亿</td><td class="num">12.83 万亿 <span class="s-note">(首发布)</span></td><td class="num">31,811 (+3,338)</td><td>典型类滞胀（7月 CPI 6.5%、PPI 7.5%，紧缩顶峰）</td></tr>
+            <tr><td class="strong">2012</td><td class="num dn">7.8% <span class="s-note">(破8)</span></td><td class="num">8.20 万亿</td><td class="num up">15.76 万亿 <span class="s-note">(非标起)</span></td><td class="num dn">33,116 (+1,305!)</td><td><strong>产能过剩暴露</strong>（3月起 PPI 全面转负至 -3.6%，外储增量骤降 61%）</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-box">
+        <svg viewBox="0 0 980 425" class="svg-chart" role="img" aria-label="2008末至2012末天量信贷脉冲、M1坍塌与通胀产能过剩走势图"><rect x="56" y="30" width="868" height="166" fill="#fafbfc" stroke="#e2e8f0"/><text x="62" y="21" font-size="12" font-weight="700" fill="#1e293b">上图：2009H1 单月最高 1.89 万亿天量信贷脉冲（灰蓝柱，左轴亿元）把 M1 推上 39% 后抽干至 3.1%（右轴 %）</text><line x1="56" y1="196.0" x2="924" y2="196.0" stroke="#e9edf2"/><text x="49" y="199.5" class="ax" text-anchor="end">0千亿</text><line x1="56" y1="154.5" x2="924" y2="154.5" stroke="#e9edf2"/><text x="49" y="158.0" class="ax" text-anchor="end">5千亿</text><line x1="56" y1="113.0" x2="924" y2="113.0" stroke="#e9edf2"/><text x="49" y="116.5" class="ax" text-anchor="end">10千亿</text><line x1="56" y1="71.5" x2="924" y2="71.5" stroke="#e9edf2"/><text x="49" y="75.0" class="ax" text-anchor="end">15千亿</text><line x1="56" y1="30.0" x2="924" y2="30.0" stroke="#e9edf2"/><text x="49" y="33.5" class="ax" text-anchor="end">20千亿</text><text x="931" y="199.5" class="ax" fill="#0f766e" text-anchor="start">0%</text><text x="931" y="160.0" class="ax" fill="#0f766e" text-anchor="start">10%</text><text x="931" y="120.5" class="ax" fill="#0f766e" text-anchor="start">20%</text><text x="931" y="80.9" class="ax" fill="#0f766e" text-anchor="start">30%</text><text x="931" y="41.4" class="ax" fill="#0f766e" text-anchor="start">40%</text><rect x="51.1" y="180.9" width="9.9" height="15.1" fill="#0284c7" opacity="0.55"/><rect x="68.4" y="156.4" width="9.9" height="39.6" fill="#0284c7" opacity="0.55"/><rect x="85.8" y="132.5" width="9.9" height="63.5" fill="#0284c7" opacity="0.55"/><rect x="103.1" y="61.7" width="9.9" height="134.3" fill="#0284c7" opacity="0.55"/><rect x="120.5" y="107.1" width="9.9" height="88.9" fill="#0284c7" opacity="0.55"/><rect x="137.9" y="39.0" width="9.9" height="157.0" fill="#0284c7" opacity="0.55"/><rect x="155.2" y="146.9" width="9.9" height="49.1" fill="#0284c7" opacity="0.55"/><rect x="172.6" y="140.6" width="9.9" height="55.4" fill="#0284c7" opacity="0.55"/><rect x="189.9" y="69.0" width="9.9" height="127.0" fill="#0284c7" opacity="0.55"/><rect x="207.3" y="165.4" width="9.9" height="30.6" fill="#94a3b8" opacity="0.55"/><rect x="224.7" y="161.9" width="9.9" height="34.1" fill="#94a3b8" opacity="0.55"/><rect x="242.0" y="153.1" width="9.9" height="42.9" fill="#94a3b8" opacity="0.55"/><rect x="259.4" y="175.0" width="9.9" height="21.0" fill="#94a3b8" opacity="0.55"/><rect x="276.7" y="171.5" width="9.9" height="24.5" fill="#94a3b8" opacity="0.55"/><rect x="294.1" y="164.5" width="9.9" height="31.5" fill="#94a3b8" opacity="0.55"/><rect x="311.5" y="80.3" width="9.9" height="115.7" fill="#94a3b8" opacity="0.55"/><rect x="328.8" y="137.9" width="9.9" height="58.1" fill="#94a3b8" opacity="0.55"/><rect x="346.2" y="153.6" width="9.9" height="42.4" fill="#94a3b8" opacity="0.55"/><rect x="363.5" y="131.8" width="9.9" height="64.2" fill="#94a3b8" opacity="0.55"/><rect x="380.9" y="142.1" width="9.9" height="53.9" fill="#94a3b8" opacity="0.55"/><rect x="398.3" y="146.0" width="9.9" height="50.0" fill="#94a3b8" opacity="0.55"/><rect x="415.6" y="151.8" width="9.9" height="44.2" fill="#94a3b8" opacity="0.55"/><rect x="433.0" y="150.8" width="9.9" height="45.2" fill="#94a3b8" opacity="0.55"/><rect x="450.3" y="146.2" width="9.9" height="49.8" fill="#94a3b8" opacity="0.55"/><rect x="467.7" y="147.2" width="9.9" height="48.8" fill="#94a3b8" opacity="0.55"/><rect x="485.1" y="148.8" width="9.9" height="47.2" fill="#94a3b8" opacity="0.55"/><rect x="502.4" y="156.1" width="9.9" height="39.9" fill="#94a3b8" opacity="0.55"/><rect x="519.8" y="110.8" width="9.9" height="85.2" fill="#94a3b8" opacity="0.55"/><rect x="537.1" y="151.4" width="9.9" height="44.6" fill="#94a3b8" opacity="0.55"/><rect x="554.5" y="139.6" width="9.9" height="56.4" fill="#94a3b8" opacity="0.55"/><rect x="571.9" y="134.3" width="9.9" height="61.7" fill="#94a3b8" opacity="0.55"/><rect x="589.2" y="150.2" width="9.9" height="45.8" fill="#94a3b8" opacity="0.55"/><rect x="606.6" y="143.4" width="9.9" height="52.6" fill="#94a3b8" opacity="0.55"/><rect x="623.9" y="155.2" width="9.9" height="40.8" fill="#94a3b8" opacity="0.55"/><rect x="641.3" y="150.5" width="9.9" height="45.5" fill="#94a3b8" opacity="0.55"/><rect x="658.7" y="157.0" width="9.9" height="39.0" fill="#94a3b8" opacity="0.55"/><rect x="676.0" y="147.3" width="9.9" height="48.7" fill="#94a3b8" opacity="0.55"/><rect x="693.4" y="149.3" width="9.9" height="46.7" fill="#94a3b8" opacity="0.55"/><rect x="710.7" y="142.8" width="9.9" height="53.2" fill="#94a3b8" opacity="0.55"/><rect x="728.1" y="134.7" width="9.9" height="61.3" fill="#94a3b8" opacity="0.55"/><rect x="745.5" y="137.0" width="9.9" height="59.0" fill="#94a3b8" opacity="0.55"/><rect x="762.8" y="112.1" width="9.9" height="83.9" fill="#94a3b8" opacity="0.55"/><rect x="780.2" y="139.4" width="9.9" height="56.6" fill="#94a3b8" opacity="0.55"/><rect x="797.5" y="130.2" width="9.9" height="65.8" fill="#94a3b8" opacity="0.55"/><rect x="814.9" y="119.7" width="9.9" height="76.3" fill="#94a3b8" opacity="0.55"/><rect x="832.3" y="151.2" width="9.9" height="44.8" fill="#94a3b8" opacity="0.55"/><rect x="849.6" y="137.6" width="9.9" height="58.4" fill="#94a3b8" opacity="0.55"/><rect x="867.0" y="144.3" width="9.9" height="51.7" fill="#94a3b8" opacity="0.55"/><rect x="884.3" y="154.1" width="9.9" height="41.9" fill="#94a3b8" opacity="0.55"/><rect x="901.7" y="152.7" width="9.9" height="43.3" fill="#94a3b8" opacity="0.55"/><rect x="919.1" y="158.3" width="9.9" height="37.7" fill="#94a3b8" opacity="0.55"/><polyline points="56.0,161.0 73.4,169.1 90.7,160.2 108.1,169.6 125.4,153.0 142.8,128.7 160.2,126.9 177.5,122.1 194.9,98.0 212.2,91.8 229.6,86.4 247.0,79.4 264.3,69.4 281.7,59.1 299.0,68.1 316.4,42.0 333.8,57.7 351.1,77.7 368.5,72.5 385.8,77.8 403.2,98.9 420.6,105.5 437.9,109.4 455.3,113.5 472.6,108.7 490.0,108.7 507.4,112.2 524.7,142.2 542.1,138.7 559.4,136.7 576.8,145.0 594.2,145.8 611.5,144.2 628.9,150.2 646.2,151.7 663.6,161.0 681.0,162.8 698.3,165.2 715.7,165.0 733.0,183.7 750.4,179.0 767.8,178.6 785.1,183.7 802.5,182.2 819.8,177.4 837.2,177.8 854.6,178.2 871.9,167.1 889.3,171.9 906.6,174.3 924.0,170.3" fill="none" stroke="#0f766e" stroke-width="2.4" stroke-linejoin="round"/><rect x="660" y="37" width="256" height="20" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#e2e8f0" stroke-width="0.8"/><rect x="668" y="42" width="10" height="10" fill="#0284c7" opacity="0.7"/><text x="682" y="51" font-size="10.4" fill="#334155">单月新增贷款(左)</text><line x1="789" y1="47" x2="805" y2="47" stroke="#0f766e" stroke-width="2.4"/><text x="809" y="51" font-size="10.4" fill="#334155">M1同比增速(右)</text><rect x="56" y="238" width="868" height="152" fill="#fafbfc" stroke="#e2e8f0"/><text x="62" y="229" font-size="12" font-weight="700" fill="#1e293b">下图：四万亿引发 2010–2011 通胀反噬（CPI 破 6.5%），紧缩退潮后 2012 暴露严重产能过剩（PPI 跌入 -3.6% 通缩）</text><line x1="56" y1="378.0" x2="924" y2="378.0" stroke="#e9edf2" stroke-width="0.8"/><text x="49" y="381.5" class="ax" text-anchor="end">-8%</text><line x1="56" y1="346.0" x2="924" y2="346.0" stroke="#e9edf2" stroke-width="0.8"/><text x="49" y="349.5" class="ax" text-anchor="end">-4%</text><line x1="56" y1="314.0" x2="924" y2="314.0" stroke="#94a3b8" stroke-width="1.2"/><text x="49" y="317.5" class="ax" text-anchor="end">0%</text><line x1="56" y1="282.0" x2="924" y2="282.0" stroke="#e9edf2" stroke-width="0.8"/><text x="49" y="285.5" class="ax" text-anchor="end">4%</text><line x1="56" y1="250.0" x2="924" y2="250.0" stroke="#e9edf2" stroke-width="0.8"/><text x="49" y="253.5" class="ax" text-anchor="end">8%</text><text x="931" y="376.6" class="ax" fill="#7e22ce" text-anchor="start">2.8%</text><text x="931" y="325.9" class="ax" fill="#7e22ce" text-anchor="start">3.4%</text><text x="931" y="275.3" class="ax" fill="#7e22ce" text-anchor="start">4.0%</text><polyline points="56.0,261.2 73.4,298.0 90.7,322.8 108.1,341.2 125.4,350.0 142.8,362.0 160.2,366.8 177.5,371.6 194.9,376.4 212.2,379.6 229.6,377.2 247.0,370.0 264.3,360.4 281.7,330.8 299.0,300.4 316.4,279.6 333.8,270.8 351.1,266.8 368.5,259.6 385.8,257.2 403.2,262.8 420.6,275.6 437.9,279.6 455.3,279.6 472.6,274.0 490.0,265.2 507.4,266.8 524.7,261.2 542.1,256.4 559.4,255.6 576.8,259.6 594.2,259.6 611.5,257.2 628.9,254.0 646.2,255.6 663.6,262.0 681.0,274.0 698.3,292.4 715.7,300.4 733.0,308.4 750.4,314.0 767.8,316.4 785.1,319.6 802.5,325.2 819.8,330.8 837.2,337.2 854.6,342.0 871.9,342.8 889.3,336.4 906.6,331.6 924.0,329.2" fill="none" stroke="#c62828" stroke-width="2.2" stroke-linejoin="round"/><polyline points="56.0,282.0 73.4,294.8 90.7,304.4 108.1,306.0 125.4,326.8 142.8,323.6 160.2,326.0 177.5,325.2 194.9,327.6 212.2,328.4 229.6,323.6 247.0,320.4 264.3,318.0 281.7,309.2 299.0,298.8 316.4,302.0 333.8,292.4 351.1,294.8 368.5,291.6 385.8,289.2 403.2,290.8 420.6,287.6 437.9,286.0 455.3,285.2 472.6,278.8 490.0,273.2 507.4,277.2 524.7,274.8 542.1,274.8 559.4,270.8 576.8,271.6 594.2,270.0 611.5,262.8 628.9,262.0 646.2,264.4 663.6,265.2 681.0,270.0 698.3,280.4 715.7,281.2 733.0,278.0 750.4,288.4 767.8,285.2 785.1,286.8 802.5,290.0 819.8,296.4 837.2,299.6 854.6,298.0 871.9,298.8 889.3,300.4 906.6,298.0 924.0,294.0" fill="none" stroke="#ea580c" stroke-width="1.9" stroke-dasharray="5,3" stroke-linejoin="round"/><polyline points="56.0,349.9 73.4,357.0 90.7,377.2 108.1,353.1 125.4,343.5 142.8,342.6 160.2,347.2 177.5,352.8 194.9,335.9 212.2,313.7 229.6,315.6 247.0,312.9 264.3,298.1 281.7,309.2 299.0,302.0 316.4,307.2 333.8,324.5 351.1,315.5 368.5,326.1 385.8,335.7 403.2,332.7 420.6,330.9 437.9,336.8 455.3,329.3 472.6,298.6 490.0,274.2 507.4,281.9 524.7,270.2 542.1,277.6 559.4,279.2 576.8,282.6 594.2,286.0 611.5,281.4 628.9,267.7 646.2,262.9 663.6,283.6 681.0,292.0 698.3,304.8 715.7,320.7 733.0,321.9 750.4,311.1 767.8,314.0 785.1,310.7 802.5,327.1 819.8,328.8 837.2,331.6 854.6,323.1 871.9,317.6 889.3,307.8 906.6,311.2 924.0,307.8" fill="none" stroke="#7e22ce" stroke-width="1.8" stroke-linejoin="round"/><rect x="64" y="245" width="298" height="20" rx="4" fill="#ffffff" fill-opacity="0.92" stroke="#e2e8f0" stroke-width="0.8"/><line x1="72" y1="255" x2="88" y2="255" stroke="#c62828" stroke-width="2.4"/><text x="92" y="259" font-size="10.4" fill="#334155">PPI同比(左)</text><line x1="164" y1="255" x2="180" y2="255" stroke="#ea580c" stroke-width="2.0" stroke-dasharray="4,2"/><text x="184" y="259" font-size="10.4" fill="#334155">CPI同比(左)</text><line x1="258" y1="255" x2="274" y2="255" stroke="#7e22ce" stroke-width="2.0"/><text x="278" y="259" font-size="10.4" fill="#334155">10Y中债(右)</text><line x1="108.1" y1="30" x2="108.1" y2="196" stroke="#e2e8f0" stroke-dasharray="2,2"/><line x1="108.1" y1="238" x2="108.1" y2="390" stroke="#e2e8f0" stroke-dasharray="2,2"/><text x="111.1" y="408" class="ax-bold">2009</text><line x1="316.4" y1="30" x2="316.4" y2="196" stroke="#e2e8f0" stroke-dasharray="2,2"/><line x1="316.4" y1="238" x2="316.4" y2="390" stroke="#e2e8f0" stroke-dasharray="2,2"/><text x="319.4" y="408" class="ax-bold">2010</text><line x1="524.7" y1="30" x2="524.7" y2="196" stroke="#e2e8f0" stroke-dasharray="2,2"/><line x1="524.7" y1="238" x2="524.7" y2="390" stroke="#e2e8f0" stroke-dasharray="2,2"/><text x="527.7" y="408" class="ax-bold">2011</text><line x1="733.0" y1="30" x2="733.0" y2="196" stroke="#e2e8f0" stroke-dasharray="2,2"/><line x1="733.0" y1="238" x2="733.0" y2="390" stroke="#e2e8f0" stroke-dasharray="2,2"/><text x="736.0" y="408" class="ax-bold">2012</text></svg>
+        <div class="chart-cap">
+          <strong>刺激脉冲与反噬闭环：</strong>上图蓝色柱直观展示了 2009 上半年史无前例的信贷井喷（1 月 1.62 万亿、3 月 1.89 万亿、6 月 1.53 万亿），把 M1 从 6.7% 推上 <strong>38.96%</strong>；紧接着下图 2010–2011 通胀破 6.5% 迫使央行猛踩刹车把 M1 抽干到 <strong>3.1%</strong>，当四万亿新建的钢铁、水泥、煤炭、光伏产能在 2012 年集中投产时，PPI 直接跌入长达 54 个月的工业通缩周期。
+        </div>
+      </div>
+    </section>
+
+    <!-- D2 -->
+    <section class="chapter" id="sec-d2">
+      <div class="ch-head">
+        <h2>维度 2 · 五部门资产负债表与财政准财政（城投崛起）</h2>
+        <span class="ch-q">四万亿到底是谁借的钱？留下了什么资产负债表包袱？</span>
+      </div>
+      <p>遵循研究计划铁律拆解“四万亿”：<strong>中央政府新增公共投资仅 1.18 万亿元</strong>，其余近 2.82 万亿全部要靠地方配套与银行信贷！在当时旧《预算法》禁止地方政府直接发债的约束下，中国宏观史上影响最深远的制度载体——<strong>地方政府融资平台（城投公司）</strong>全面爆发。</p>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>部门</th><th>2008末–2012 资产负债表剧变</th><th>长期后遗症与市场定价影响</th></tr></thead>
+          <tbody>
+            <tr><td class="strong">中央政府</td><td>财政赤字温和可控（公共财政收入从 6.13 万亿翻倍至 11.72 万亿），中央本级并未过度加杠杆<span class="ev ev-A">A</span>。</td><td>中央表内干净，但隐性担保压力向地方转移。</td></tr>
+            <tr class="hl-warn"><td class="strong">地方政府与城投</td><td><strong>本轮真正加杠杆主角：</strong>地方纷纷组建城投平台以土地抵押向银行狂借配套贷款。2011 年 6 月审计署首次摸底，截至 2010 年底全国地方政府性债务已高达 <strong>10.71 万亿元</strong><span class="ev ev-A">A</span>！</td><td>2010 国发19号文严控平台贷后，城投被迫转向高息信托/银信非标借新还旧，成为第 4 站（2013 钱荒）伏笔。</td></tr>
+            <tr><td class="strong">居民部门</td><td>2009 房贷 7 折利率点燃全民加杠杆买房潮，房价飙升触发 2010–2011 史上最严限购限贷（国十条/新国八条）；居民资金大量流向<strong>房产与高息银行理财/信托（年化 6%–10% 刚兑）</strong>，彻底分流股市资金。</td><td><strong>高息刚兑理财崛起</strong>抬高了股市隐含无风险折现率！</td></tr>
+            <tr><td class="strong">企业部门</td><td>国企与重工业（煤炭/钢铁/水泥/工程机械/光伏）在 2009–2010 疯狂加杠杆扩产能，2012 需求退潮后陷入严重产能过剩与应收账款坏账（如工程机械零首付激进促销后遗症、温州民间借贷崩盘）。</td><td>2012 非金融上市公司整体净利润罕见转负。</td></tr>
+            <tr><td class="strong">商业银行</td><td>2009–2011 凭借天量信贷规模与 >2.7% 高息差，<strong>上市银行独揽全 A 股近 50% 净利润</strong>；但资本金被极速消耗（掀起 2010 大行数千亿配股再融资潮），且市场担忧平台贷与过剩产能沦为坏账。</td><td>银行“报表利润占一半、PE 却被杀到 5–6 倍”的根源。</td></tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- D3 -->
+    <section class="chapter" id="sec-d3">
+      <div class="ch-head">
+        <h2>维度 3 · 货币、信用与银行传导（影子银行诞生）</h2>
+        <span class="ch-q">为什么 2012 年社融放量到 15.76 万亿，经济和股市却迟迟起不来？</span>
+      </div>
+      <div class="two-col">
+        <div class="mini-card" style="border-top:3px solid #0284c7;">
+          <h4>① 外汇占款退潮 + 21.5% 极限准备金锁死表内</h4>
+          <ul>
+            <li><strong>基础货币引擎切换：</strong>外储年度增量从 2007–2009 的 4,500+ 亿美元骤降至 2012 年的 <strong>1,305 亿美元（-71%）</strong>，过去“外储自动吐钱”的时代结束。</li>
+            <li><strong>极限抽水：</strong>2010.1–2011.6 央行连续 12 次提准把大行准备金率推到 <strong>21.5%</strong>（冻结银行超五分之一存款），叠加 75% 存贷比红线，银行表内放贷能力被锁死。</li>
+          </ul>
+        </div>
+        <div class="mini-card" style="border-top:3px solid #b45309;">
+          <h4>② 逼出“银信合作/影子银行”——信用效率递减</h4>
+          <ul>
+            <li><strong>表内堵、表外通：</strong>被掐断表内贷款的城投平台与房企愿意付 10%+ 高息融资，银行遂借道<strong>银信合作理财、委托贷款、信托贷款</strong>绕过信贷额度与存贷比（逼得央行 2011 年首次创立“社会融资规模”指标来监测表外！）。</li>
+            <li><strong>为什么 2012 年 15.76 万亿社融推不动股市？</strong>因为相当部分新增融资是在为 2009 上马的半拉子基建与平台旧债<strong>“借新还旧付息”</strong>，且高息刚兑信托（8%–12% 无风险回报）直接把高净值资金从股市吸干！</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- D4 -->
+    <section class="chapter" id="sec-d4">
+      <div class="ch-head">
+        <h2>维度 4 · 政策反应函数与三条监管线</h2>
+        <span class="ch-q">当“控房价”成为死命令，宽松如何被废掉武功？</span>
+      </div>
+      <div class="three-col">
+        <div class="mini-card" style="border-top:3px solid #7e22ce;">
+          <h4>实体监管线（地产死卡不松）</h4>
+          <p>2009 极度宽松导致房价翻倍怨声载道 → 2010.4“国十条”、2010.9 停三套贷、2011.1“新国八条”全面限购限贷。<strong>最关键差异：即使 2012 年经济破 8、央行降准降息，中央对全国性房地产限购依然寸步不让！</strong>失去了地产总抓手，传统周期股便失去了主引擎。</p>
+        </div>
+        <div class="mini-card" style="border-top:3px solid #b45309;">
+          <h4>银行与金融监管线（堵银信·开资管）</h4>
+          <p>2010–2011 银监会连续发文规范银信合作、叫停平台违规担保；但到 <strong>2012 年 5 月稳增长压力下，证监会“券商创新大会”与银保监资管松绑</strong>，放开了券商资管、基金子公司万能通道——虽在 2012 末打通了社融，却直接埋下第 4 站影子银行与场外配资狂飙的火种。</p>
+        </div>
+        <div class="mini-card" style="border-top:3px solid #0f766e;">
+          <h4>资本市场监管线（超级扩容→停发止血）</h4>
+          <p>2009.6 重启 IPO、2009.10 创立创业板、2010.3 启动<strong>融资融券与股指期货（A 股正式告别单边做多时代！）</strong>，2009–2012 放行 880+ 家新股与大行天量再融资；直到 2012-11 市场濒临破 1949 点时，再度祭出<strong>“IPO 实质暂停一年”</strong>杀手锏止血筑底。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- D5 -->
+    <section class="chapter" id="sec-d5">
+      <div class="ch-head">
+        <h2>维度 5 · 股市资金供需四本账与内生反馈</h2>
+        <span class="ch-q">2.9 万亿累计融资抽血 vs 零增长的 2.5 万亿公募池</span>
+      </div>
+      <p>如果只看宏观 GDP，完全无法理解 2010–2012 的熊市；一算股市资金供需账本，答案触目惊心：<strong>这是 A 股历史上第一次在“无新增居民基金入市 + 高息理财抽水”的存量市里，硬塞进近 2.9 万亿 IPO 与再融资供给！</strong></p>
+
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>年份</th><th class="num">A股在市家数</th><th class="num">IPO募资(亿)</th><th class="num">再融资额(亿)</th><th class="num">A股总抽血(亿)</th><th class="num">公募总净值(万亿)</th><th>核心资金供需矛盾</th></tr></thead>
+          <tbody>
+            <tr class="hl-good"><td class="strong">2009</td><td class="num">1,696 <span class="s-note">(H1零IPO)</span></td><td class="num">1,879</td><td class="num">~2,970</td><td class="num">~4,849</td><td class="num">2.67</td><td>上半年零 IPO + 9.6 万亿信贷部分溢出入市，资金净宽裕</td></tr>
+            <tr class="hl-warn"><td class="strong">2010</td><td class="num">2,051 <span class="s-note">(+349家!)</span></td><td class="num up strong">4,883</td><td class="num up strong">5,210</td><td class="num up strong">10,093</td><td class="num">~2.50</td><td><strong>史上首破万亿抽血！</strong>农行IPO + 工中建招行集体配股增发补资本</td></tr>
+            <tr><td class="strong">2011</td><td class="num">2,320 <span class="s-note">(+282家)</span></td><td class="num">2,825</td><td class="num">~4,310</td><td class="num up">~7,135</td><td class="num dn">2.19</td><td>高息信托/理财分流储蓄，公募缩水，存量资金被持续抽干</td></tr>
+            <tr><td class="strong">2012</td><td class="num">2,474 <span class="s-note">(11月停IPO)</span></td><td class="num dn">1,034</td><td class="num up">5,263</td><td class="num">6,297</td><td class="num">~2.51</td><td>定增再融资仍重，直至 11 月停发 IPO + 产业资本转净增持才止血</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="chart-box">
+        <svg viewBox="0 0 980 305" class="svg-chart" role="img" aria-label="沪深300估值击穿08大底与万亿融资抽血对照图"><rect x="52" y="38" width="418" height="218" fill="#fafbfc" stroke="#e2e8f0"/><text x="52" y="26" font-size="12.4" font-weight="700" fill="#1e293b">左图：沪深 300 PE 从 27.2x 杀至 9.6x（击穿 2008 海啸底 13.4x！）</text><line x1="52" y1="228.8" x2="470" y2="228.8" stroke="#e9edf2"/><text x="45" y="232.2" class="ax" text-anchor="end">10x</text><line x1="52" y1="183.3" x2="470" y2="183.3" stroke="#e9edf2"/><text x="45" y="186.8" class="ax" text-anchor="end">15x</text><line x1="52" y1="137.9" x2="470" y2="137.9" stroke="#e9edf2"/><text x="45" y="141.4" class="ax" text-anchor="end">20x</text><line x1="52" y1="92.5" x2="470" y2="92.5" stroke="#e9edf2"/><text x="45" y="96.0" class="ax" text-anchor="end">25x</text><line x1="52" y1="47.1" x2="470" y2="47.1" stroke="#e9edf2"/><text x="45" y="50.6" class="ax" text-anchor="end">30x</text><line x1="52" y1="198.2" x2="470" y2="198.2" stroke="#b45309" stroke-dasharray="4,3" stroke-width="1.2"/><text x="464" y="193.2" font-size="10" font-weight="600" fill="#b45309" text-anchor="end">2008海啸大底 13.4x</text><polygon points="52.0,256 52.0,198.2 60.4,188.9 68.7,194.1 77.1,182.5 85.4,176.6 93.8,156.4 102.2,146.2 110.5,135.5 118.9,107.1 127.2,73.0 135.6,129.2 144.0,118.9 152.3,104.0 160.7,91.9 169.0,84.4 177.4,106.9 185.8,105.5 194.1,121.6 202.5,147.3 210.8,163.1 219.2,173.6 227.6,160.5 235.9,162.6 244.3,162.3 252.6,140.6 261.0,151.5 269.4,149.7 277.7,147.5 286.1,142.5 294.4,178.2 302.8,183.2 311.2,190.6 319.5,189.9 327.9,192.1 336.2,197.8 344.6,206.5 353.0,201.0 361.3,207.2 369.7,211.3 378.0,205.0 386.4,199.5 394.8,220.2 403.1,216.9 411.5,218.8 419.8,224.7 428.2,227.4 436.6,230.5 444.9,228.5 453.3,229.3 461.6,232.2 470.0,219.6 470.0,256" fill="#7e22ce" opacity="0.10"/><polyline points="52.0,198.2 60.4,188.9 68.7,194.1 77.1,182.5 85.4,176.6 93.8,156.4 102.2,146.2 110.5,135.5 118.9,107.1 127.2,73.0 135.6,129.2 144.0,118.9 152.3,104.0 160.7,91.9 169.0,84.4 177.4,106.9 185.8,105.5 194.1,121.6 202.5,147.3 210.8,163.1 219.2,173.6 227.6,160.5 235.9,162.6 244.3,162.3 252.6,140.6 261.0,151.5 269.4,149.7 277.7,147.5 286.1,142.5 294.4,178.2 302.8,183.2 311.2,190.6 319.5,189.9 327.9,192.1 336.2,197.8 344.6,206.5 353.0,201.0 361.3,207.2 369.7,211.3 378.0,205.0 386.4,199.5 394.8,220.2 403.1,216.9 411.5,218.8 419.8,224.7 428.2,227.4 436.6,230.5 444.9,228.5 453.3,229.3 461.6,232.2 470.0,219.6" fill="none" stroke="#7e22ce" stroke-width="2.4"/><circle cx="52.0" cy="198.2" r="3.8" fill="#7e22ce" stroke="#fff" stroke-width="1.3"/><text x="68.0" y="213.2" font-size="10.8" font-weight="700" fill="#7e22ce" text-anchor="middle">13.4x</text><circle cx="127.2" cy="73.0" r="3.8" fill="#7e22ce" stroke="#fff" stroke-width="1.3"/><text x="127.2" y="64.0" font-size="10.8" font-weight="700" fill="#7e22ce" text-anchor="middle">27.2x</text><circle cx="252.6" cy="140.6" r="3.8" fill="#7e22ce" stroke="#fff" stroke-width="1.3"/><text x="252.6" y="131.6" font-size="10.8" font-weight="700" fill="#7e22ce" text-anchor="middle">19.7x</text><circle cx="461.6" cy="232.2" r="3.8" fill="#7e22ce" stroke="#fff" stroke-width="1.3"/><text x="461.6" y="222.2" font-size="10.8" font-weight="700" fill="#7e22ce" text-anchor="middle">9.6x</text><text x="79.1" y="273" class="ax">2009</text><text x="179.4" y="273" class="ax">2010</text><text x="279.7" y="273" class="ax">2011</text><text x="380.0" y="273" class="ax">2012</text><rect x="540" y="38" width="420" height="218" fill="#fafbfc" stroke="#e2e8f0"/><text x="540" y="26" font-size="12.4" font-weight="700" fill="#1e293b">右图：A 股融资破万亿抽血 vs 停滞的公募总净值（亿元）</text><line x1="540" y1="256.0" x2="960" y2="256.0" stroke="#e9edf2"/><text x="533" y="259.5" class="ax" text-anchor="end">0</text><line x1="540" y1="183.3" x2="960" y2="183.3" stroke="#e9edf2"/><text x="533" y="186.8" class="ax" text-anchor="end">5000</text><line x1="540" y1="110.7" x2="960" y2="110.7" stroke="#e9edf2"/><text x="533" y="114.2" class="ax" text-anchor="end">10000</text><line x1="540" y1="38.0" x2="960" y2="38.0" stroke="#e9edf2"/><text x="533" y="41.5" class="ax" text-anchor="end">15000</text><rect x="573.5" y="228.7" width="38" height="27.3" fill="#dc2626" opacity="0.85"/><rect x="573.5" y="185.5" width="38" height="43.2" fill="#f97316" opacity="0.85"/><text x="592.5" y="180.5" font-size="10.4" font-weight="700" fill="#b91c1c" text-anchor="middle">4,849</text><text x="592.5" y="272" class="ax-bold" text-anchor="middle">2009</text><text x="592.5" y="286" font-size="9.5" fill="#64748b" text-anchor="middle">A股1696家</text><rect x="678.5" y="185.0" width="38" height="71.0" fill="#dc2626" opacity="0.85"/><rect x="678.5" y="109.3" width="38" height="75.7" fill="#f97316" opacity="0.85"/><text x="697.5" y="104.3" font-size="10.4" font-weight="700" fill="#b91c1c" text-anchor="middle">10,093</text><text x="697.5" y="272" class="ax-bold" text-anchor="middle">2010</text><text x="697.5" y="286" font-size="9.5" fill="#64748b" text-anchor="middle">A股2051家</text><rect x="783.5" y="214.9" width="38" height="41.1" fill="#dc2626" opacity="0.85"/><rect x="783.5" y="152.3" width="38" height="62.6" fill="#f97316" opacity="0.85"/><text x="802.5" y="147.3" font-size="10.4" font-weight="700" fill="#b91c1c" text-anchor="middle">7,135</text><text x="802.5" y="272" class="ax-bold" text-anchor="middle">2011</text><text x="802.5" y="286" font-size="9.5" fill="#64748b" text-anchor="middle">A股2320家</text><rect x="888.5" y="241.0" width="38" height="15.0" fill="#dc2626" opacity="0.85"/><rect x="888.5" y="164.5" width="38" height="76.5" fill="#f97316" opacity="0.85"/><text x="907.5" y="159.5" font-size="10.4" font-weight="700" fill="#b91c1c" text-anchor="middle">6,297</text><text x="907.5" y="272" class="ax-bold" text-anchor="middle">2012</text><text x="907.5" y="286" font-size="9.5" fill="#64748b" text-anchor="middle">A股2474家</text><polyline points="592.5,82.3 697.5,93.3 802.5,113.5 907.5,92.7" fill="none" stroke="#0f766e" stroke-width="2.3"/><circle cx="592.5" cy="82.3" r="3.6" fill="#0f766e" stroke="#fff" stroke-width="1.2"/><text x="592.5" y="74.3" font-size="9.8" font-weight="700" fill="#0f766e" text-anchor="middle">公募2.67万亿</text><circle cx="697.5" cy="93.3" r="3.6" fill="#0f766e" stroke="#fff" stroke-width="1.2"/><text x="697.5" y="85.3" font-size="9.8" font-weight="700" fill="#0f766e" text-anchor="middle">公募2.50万亿</text><circle cx="802.5" cy="113.5" r="3.6" fill="#0f766e" stroke="#fff" stroke-width="1.2"/><text x="802.5" y="105.5" font-size="9.8" font-weight="700" fill="#0f766e" text-anchor="middle">公募2.19万亿</text><circle cx="907.5" cy="92.7" r="3.6" fill="#0f766e" stroke="#fff" stroke-width="1.2"/><text x="907.5" y="84.7" font-size="9.8" font-weight="700" fill="#0f766e" text-anchor="middle">公募2.51万亿</text><rect x="548" y="44" width="10" height="10" fill="#dc2626"/><text x="562" y="53" font-size="10.2" fill="#334155">IPO抽血</text><rect x="622" y="44" width="10" height="10" fill="#f97316"/><text x="636" y="53" font-size="10.2" fill="#334155">再融资抽血(大行配股/定增)</text></svg>
+        <div class="chart-cap">
+          <strong>估值击穿 2008 海啸底的真相：</strong>左图可见，2012 年 11 月沪深 300 市盈率被压到 <strong>9.62 倍</strong>（远低于 2008 金融海啸底 13.36 倍）；右图揭示资金面根源——连续四年每年 5,000–10,000 亿股权抽血，叠加股指期货与融券上线后机构可对冲做空权重，大盘蓝筹彻底沦为流动性提款机。
+        </div>
+      </div>
+    </section>
+
+    <!-- D6 -->
+    <section class="chapter" id="sec-d6">
+      <div class="ch-head">
+        <h2>维度 6 · 盈利估值分解（6A）与主导企业变迁（6B）</h2>
+        <span class="ch-q">银行赚走全市场一半利润却跌破净资产，谁在熊市里悄悄涨了 5 倍？</span>
+      </div>
+
+      <h3>6A. 价格涨跌定量核算：2009 拔估值，2010–2012 盈利增长被估值腰斩完全吞噬</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>阶段（沪深 300）</th><th class="num">指数涨跌</th><th class="num">沪深300 PE 变化</th><th class="num">估值倍数贡献(Δln PE)</th><th class="num">隐含盈利变化*(Δln EPS)</th><th>驱动定性</th></tr></thead>
+          <tbody>
+            <tr class="hl-good"><td class="strong">四万亿快牛 B3→T4 (08.11→09.8)</td><td class="num up strong">+132.7%</td><td class="num">13.4x → 27.2x</td><td class="num up strong">+103.2% (+0.71)</td><td class="num up">+14.5% (+0.14)</td><td><strong>纯流动性拔估值（贡献 84%）</strong>，当时 PPI 仍在 -8.2% 谷底</td></tr>
+            <tr class="hl-warn"><td class="strong">煤飞色舞反弹 B4→T5 (10.7→10.11)</td><td class="num up strong">+41.2%</td><td class="num">16.1x → 19.7x</td><td class="num up">+22.6% (+0.20)</td><td class="num up">+15.2% (+0.14)</td><td>QE2 资源通胀预期与 2010 业绩高点(+40%)短促共振</td></tr>
+            <tr><td class="strong">三年漫长熊市 T4→B5 (09.8→12.12)</td><td class="num dn strong">-44.3%</td><td class="num">27.2x → 9.6x</td><td class="num dn strong">-64.6% (-1.04)</td><td class="num up strong">+57.2% (+0.45)</td><td><strong>盈利底盘大涨(银行高息差)，但 PE 暴杀 -64.6% 压垮指数！</strong></td></tr>
+            <tr class="hl-row"><td class="strong">四年全周期 B3→B5 (08.11→12.12)</td><td class="num up">+29.6%</td><td class="num">13.4x → 9.6x</td><td class="num dn">-28.0% (-0.33)</td><td class="num up strong">+79.9% (+0.59)</td><td>指数净涨 +29.6%，个股中位数大涨 <strong>+84.0%</strong>（中小成长大幅跑赢大象）</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p style="font-size:12.5px;color:var(--muted);">*关键利润结构真相：2011–2012 年报显示<strong>上市银行独揽全 A 股近 50% 净利润</strong>（金融+两桶油煤炭占超 75%）<span class="ev ev-A">A</span>，推高了沪深 300 账面隐含 EPS；但市场因担忧 10.7 万亿城投债与产能过剩坏账、外加利率市场化推进，拒绝给银行高倍数（银行 PE 从 15–20x 永久性压缩至 5–6x），同时非金融企业在 2012 年陷入盈利负增长。</p>
+
+      <h3>6B. 主导资本市场的企业变迁（99.9% 历史时点覆盖：旧大象泥潭 vs 新经济萌芽）</h3>
+      <div class="chart-box">
+        <svg viewBox="0 0 980 275" class="svg-chart" role="img" aria-label="2008至2012指数权重泥潭与个股结构暗线对比图"><text x="12" y="18" font-size="12.8" font-weight="700" fill="#1e293b">旧权重泥潭 vs 新成长暗线：沪深 300 指数 vs 期初固定成分流通加权 vs 全市场个股涨跌中位数（%）</text><rect x="14" y="29" width="11" height="11" rx="2" fill="#1e3a5f"/><text x="30" y="38.5" font-size="11.2" fill="#334155">沪深300指数（金融石化占70%权重）</text><rect x="264" y="29" width="11" height="11" rx="2" fill="#0284c7"/><text x="280" y="38.5" font-size="11.2" fill="#334155">期初固定成分流通市值加权</text><rect x="514" y="29" width="11" height="11" rx="2" fill="#d97706"/><text x="530" y="38.5" font-size="11.2" fill="#334155">全市场存量个股涨跌中位数</text><rect x="14" y="50" width="304" height="212" rx="8" fill="#fafbfc" stroke="#e2e8f0"/><text x="166.0" y="66" font-size="11.6" font-weight="700" fill="#1e293b" text-anchor="middle">四万亿快牛 B3→T4 (08.11→09.8)</text><line x1="28" y1="240.0" x2="304" y2="240.0" stroke="#94a3b8" stroke-width="1.2"/><rect x="72.0" y="124.3" width="44" height="115.7" rx="3" fill="#1e3a5f" opacity="0.88"/><text x="94.0" y="119.3" font-size="11" font-weight="800" fill="#1e3a5f" text-anchor="middle">+132.7%</text><text x="94.0" y="254" font-size="10.2" fill="#475569" text-anchor="middle">沪深300</text><rect x="144.0" y="118.8" width="44" height="121.2" rx="3" fill="#0284c7" opacity="0.88"/><text x="166.0" y="113.8" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">+139.0%</text><text x="166.0" y="254" font-size="10.2" fill="#475569" text-anchor="middle">固定成分</text><rect x="216.0" y="99.2" width="44" height="140.8" rx="3" fill="#d97706" opacity="0.88"/><text x="238.0" y="94.2" font-size="11" font-weight="800" fill="#d97706" text-anchor="middle">+161.5%</text><text x="238.0" y="254" font-size="10.2" fill="#475569" text-anchor="middle">个股中位</text><rect x="340" y="50" width="304" height="212" rx="8" fill="#fafbfc" stroke="#e2e8f0"/><text x="492.0" y="66" font-size="11.6" font-weight="700" fill="#1e293b" text-anchor="middle">三年漫长阴跌 T4→B5 (09.8→12.12)</text><line x1="354" y1="95.0" x2="630" y2="95.0" stroke="#94a3b8" stroke-width="1.2"/><rect x="398.0" y="95.0" width="44" height="110.8" rx="3" fill="#1e3a5f" opacity="0.88"/><text x="420.0" y="218.8" font-size="11" font-weight="800" fill="#1e3a5f" text-anchor="middle">-44.3%</text><text x="420.0" y="254" font-size="10.2" fill="#475569" text-anchor="middle">沪深300</text><rect x="470.0" y="95.0" width="44" height="80.8" rx="3" fill="#0284c7" opacity="0.88"/><text x="492.0" y="188.8" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">-32.3%</text><text x="492.0" y="254" font-size="10.2" fill="#475569" text-anchor="middle">固定成分</text><rect x="542.0" y="95.0" width="44" height="77.0" rx="3" fill="#d97706" opacity="0.88"/><text x="564.0" y="185.0" font-size="11" font-weight="800" fill="#d97706" text-anchor="middle">-30.8%</text><text x="564.0" y="254" font-size="10.2" fill="#475569" text-anchor="middle">个股中位</text><rect x="666" y="50" width="304" height="212" rx="8" fill="#fafbfc" stroke="#e2e8f0"/><text x="818.0" y="66" font-size="11.6" font-weight="700" fill="#1e293b" text-anchor="middle">四年全程 B3→B5 (91.6%个股收涨!)</text><line x1="680" y1="240.0" x2="956" y2="240.0" stroke="#94a3b8" stroke-width="1.2"/><rect x="724.0" y="192.1" width="44" height="47.9" rx="3" fill="#1e3a5f" opacity="0.88"/><text x="746.0" y="187.1" font-size="11" font-weight="800" fill="#1e3a5f" text-anchor="middle">+29.6%</text><text x="746.0" y="254" font-size="10.2" fill="#475569" text-anchor="middle">沪深300</text><rect x="796.0" y="140.8" width="44" height="99.2" rx="3" fill="#0284c7" opacity="0.88"/><text x="818.0" y="135.8" font-size="11" font-weight="800" fill="#0284c7" text-anchor="middle">+61.3%</text><text x="818.0" y="254" font-size="10.2" fill="#475569" text-anchor="middle">固定成分</text><rect x="868.0" y="104.0" width="44" height="136.0" rx="3" fill="#d97706" opacity="0.88"/><text x="890.0" y="99.0" font-size="11" font-weight="800" fill="#d97706" text-anchor="middle">+84.0%</text><text x="890.0" y="254" font-size="10.2" fill="#475569" text-anchor="middle">个股中位</text></svg>
+        <div class="chart-cap">
+          <strong>跟第 1 站完全相反的“反向指数失真”：</strong>第 1 站（01–05）是大盘新股托住指数、个股中位数惨跌 -71.6%；而第 3 站四年全程（<code>B3→B5</code>），沪深 300 被中石油/四大行压制仅净涨 <strong>+29.6%</strong>，<strong>全市场 1,532 只存量个股中位数却大涨 +84.0%（91.6% 收涨，43.9% 翻倍！）</strong>，哪怕在 <code>T4→B5</code> 三年大熊市里，仍有 <strong>21.9%（340+ 只股票）逆势收涨</strong>！
+        </div>
+      </div>
+
+      <div class="tabs" data-tabgroup="dom3">
+        <button class="tab-btn active" data-target="d3-mv">① 流通 CR10 冲上 31%（六巨象锁死指数）</button>
+        <button class="tab-btn" data-target="d3-fund">② 公募王座易主：茅台/格力取代银行</button>
+        <button class="tab-btn" data-target="d3-contrib">③ 熊市逆势 5 倍股 vs 权重砸盘王</button>
+        <button class="tab-btn" data-target="d3-new">④ 创业板开板与下一轮主角孕育</button>
+      </div>
+
+      <div class="tab-pane active" data-group="dom3" id="d3-mv">
+        <p style="font-size:13.5px;color:#475569;"><strong>大盘股全流通后的“巨象锁盘”：</strong>随着工行、中行、中石油、神华限售大非在 2009–2011 全部解禁，全市场流通市值 <code>CR10</code> 从 19% 一步跃升至 <strong>31.06%</strong>（中石油 1.37 万亿、工行 1.02 万亿、中行 5,396 亿、中石化 4,216 亿、国寿 3,675 亿、神华 3,544 亿）——唯一挤进前十巨象阵营的非金融资源股只有<strong>贵州茅台（#7，2,243 亿）</strong>！</p>
+        <div class="two-col">
+          <div class='mini-card'><h4>2009-08-03（T4 顶部 · 金融周期主导） <span class='sub-pill'>在市 1608 家(中小276/创0) · 流通 CR10 = 19.01%</span></h4><div class='tbl-wrap'><table><thead><tr><th>#</th><th>代码</th><th>历史原简称</th><th class='num'>流通市值(亿)</th><th class='num'>当月成交(亿)</th></tr></thead><tbody><tr><td class='num'>1</td><td class='mono'>sh.600036</td><td>招商银行</td><td class='num strong'>3,019.5</td><td class='num'>575.7</td></tr><tr><td class='num'>2</td><td class='mono'>sh.600030</td><td>中信证券</td><td class='num strong'>2,498.8</td><td class='num'>1306.6</td></tr><tr><td class='num'>3</td><td class='mono'>sh.601318</td><td>中国平安</td><td class='num strong'>2,396.8</td><td class='num'>413.9</td></tr><tr><td class='num'>4</td><td class='mono'>sh.600000</td><td>浦发银行</td><td class='num strong'>2,153.5</td><td class='num'>447.6</td></tr><tr><td class='num'>5</td><td class='mono'>sh.600028</td><td>中国石化</td><td class='num strong'>1,846.8</td><td class='num'>355.0</td></tr><tr><td class='num'>6</td><td class='mono'>sh.601328</td><td>交通银行</td><td class='num strong'>1,771.0</td><td class='num'>225.5</td></tr><tr><td class='num'>7</td><td class='mono'>sh.600050</td><td>中国联通</td><td class='num strong'>1,725.4</td><td class='num'>532.2</td></tr><tr><td class='num'>8</td><td class='mono'>sh.601166</td><td>兴业银行</td><td class='num strong'>1,710.2</td><td class='num'>238.1</td></tr><tr><td class='num'>9</td><td class='mono'>sh.600019</td><td>宝钢股份</td><td class='num strong'>1,686.4</td><td class='num'>307.5</td></tr><tr><td class='num'>10</td><td class='mono'>sh.601988</td><td>中国银行</td><td class='num strong'>1,558.8</td><td class='num'>170.7</td></tr></tbody></table></div></div>
+          <div class='mini-card'><h4>2012-12-03（B5 大底 · 六巨象占31% + 茅台入前七） <span class='sub-pill'>在市 2474 家(中小701/创355) · 流通 CR10 = 31.06%</span></h4><div class='tbl-wrap'><table><thead><tr><th>#</th><th>代码</th><th>历史原简称</th><th class='num'>流通市值(亿)</th><th class='num'>当月成交(亿)</th></tr></thead><tbody><tr><td class='num'>1</td><td class='mono'>sh.601857</td><td>中国石油</td><td class='num strong'>13,680.9</td><td class='num'>18.4</td></tr><tr><td class='num'>2</td><td class='mono'>sh.601398</td><td>工商银行</td><td class='num strong'>10,186.0</td><td class='num'>34.5</td></tr><tr><td class='num'>3</td><td class='mono'>sh.601988</td><td>中国银行</td><td class='num strong'>5,396.5</td><td class='num'>16.8</td></tr><tr><td class='num'>4</td><td class='mono'>sh.600028</td><td>中国石化</td><td class='num strong'>4,216.4</td><td class='num'>20.8</td></tr><tr><td class='num'>5</td><td class='mono'>sh.601628</td><td>中国人寿</td><td class='num strong'>3,675.3</td><td class='num'>28.0</td></tr><tr><td class='num'>6</td><td class='mono'>sh.601088</td><td>中国神华</td><td class='num strong'>3,544.4</td><td class='num'>27.3</td></tr><tr><td class='num'>7</td><td class='mono'>sh.600519</td><td>贵州茅台</td><td class='num strong'>2,242.6</td><td class='num'>122.3</td></tr><tr><td class='num'>8</td><td class='mono'>sh.600036</td><td>招商银行</td><td class='num strong'>1,770.2</td><td class='num'>51.4</td></tr><tr><td class='num'>9</td><td class='mono'>sh.601318</td><td>中国平安</td><td class='num strong'>1,746.1</td><td class='num'>151.6</td></tr><tr><td class='num'>10</td><td class='mono'>sh.600016</td><td>民生银行</td><td class='num strong'>1,420.8</td><td class='num'>109.4</td></tr></tbody></table></div></div>
+        </div>
+      </div>
+
+      <div class="tab-pane" data-group="dom3" id="d3-fund">
+        <p style="font-size:13.5px;color:#475569;"><strong>历史性交接棒（巨潮季报<span class="ev ev-A">A</span>）：</strong>2009Q2 公募前六名还是清一色金融地产（招行、平安、浦发、兴业、民生、万科）；到 <strong>2011Q4，贵州茅台（316 只基金持仓 338 亿）历史性首次登顶全市场公募第一大重仓股！</strong>五粮液、双汇发展、格力电器（2012Q4 冲至第 5）全面杀入核心重仓。</p>
+        <div class="two-col">
+          <div class='mini-card'><h4>2009Q2 公募重仓 Top 10（四万亿金融地产霸榜） <span class='sub-pill'>覆盖 1012 股 · 重仓总值 15629.4 亿</span></h4><div class='tbl-wrap'><table><thead><tr><th>#</th><th>代码</th><th>历史原简称</th><th class='num'>持股总值(亿)</th><th class='num'>基金数</th><th class='num'>持股(万股)</th></tr></thead><tbody><tr><td class='num'>1</td><td class='mono'>600036</td><td>招商银行</td><td class='num strong'>608.7</td><td class='num'>268</td><td class='num'>271,622</td></tr><tr><td class='num'>2</td><td class='mono'>601318</td><td>中国平安</td><td class='num strong'>559.0</td><td class='num'>280</td><td class='num'>113,030</td></tr><tr><td class='num'>3</td><td class='mono'>600000</td><td>浦发银行</td><td class='num strong'>550.3</td><td class='num'>240</td><td class='num'>239,051</td></tr><tr><td class='num'>4</td><td class='mono'>601166</td><td>兴业银行</td><td class='num strong'>475.2</td><td class='num'>222</td><td class='num'>128,043</td></tr><tr><td class='num'>5</td><td class='mono'>600016</td><td>民生银行</td><td class='num strong'>462.7</td><td class='num'>256</td><td class='num'>584,191</td></tr><tr><td class='num'>6</td><td class='mono'>000002</td><td>万  科Ａ</td><td class='num strong'>441.4</td><td class='num'>273</td><td class='num'>346,223</td></tr><tr><td class='num'>7</td><td class='mono'>600519</td><td>贵州茅台</td><td class='num strong'>313.3</td><td class='num'>200</td><td class='num'>21,165</td></tr><tr><td class='num'>8</td><td class='mono'>600030</td><td>中信证券</td><td class='num strong'>284.9</td><td class='num'>202</td><td class='num'>100,798</td></tr><tr><td class='num'>9</td><td class='mono'>600048</td><td>保利地产 <span class='s-note'>(现保利发展)</span></td><td class='num strong'>248.5</td><td class='num'>206</td><td class='num'>89,107</td></tr><tr><td class='num'>10</td><td class='mono'>002024</td><td>苏宁电器 <span class='s-note'>(现ST易购)</span></td><td class='num strong'>238.1</td><td class='num'>179</td><td class='num'>148,151</td></tr></tbody></table></div></div>
+          <div class='mini-card'><h4>2011Q4 公募重仓 Top 10（茅台首次登顶第一！） <span class='sub-pill'>覆盖 2058 股 · 重仓总值 12914.2 亿</span></h4><div class='tbl-wrap'><table><thead><tr><th>#</th><th>代码</th><th>历史原简称</th><th class='num'>持股总值(亿)</th><th class='num'>基金数</th><th class='num'>持股(万股)</th></tr></thead><tbody><tr><td class='num'>1</td><td class='mono'>600519</td><td>贵州茅台</td><td class='num strong'>337.8</td><td class='num'>316</td><td class='num'>17,478</td></tr><tr><td class='num'>2</td><td class='mono'>600036</td><td>招商银行</td><td class='num strong'>318.4</td><td class='num'>293</td><td class='num'>268,214</td></tr><tr><td class='num'>3</td><td class='mono'>000858</td><td>五 粮 液</td><td class='num strong'>230.2</td><td class='num'>305</td><td class='num'>70,181</td></tr><tr><td class='num'>4</td><td class='mono'>600016</td><td>民生银行</td><td class='num strong'>217.5</td><td class='num'>253</td><td class='num'>369,250</td></tr><tr><td class='num'>5</td><td class='mono'>601318</td><td>中国平安</td><td class='num strong'>197.1</td><td class='num'>214</td><td class='num'>57,235</td></tr><tr><td class='num'>6</td><td class='mono'>600000</td><td>浦发银行</td><td class='num strong'>177.2</td><td class='num'>207</td><td class='num'>208,770</td></tr><tr><td class='num'>7</td><td class='mono'>000002</td><td>万  科Ａ</td><td class='num strong'>174.8</td><td class='num'>252</td><td class='num'>233,950</td></tr><tr><td class='num'>8</td><td class='mono'>601166</td><td>兴业银行</td><td class='num strong'>173.0</td><td class='num'>215</td><td class='num'>138,171</td></tr><tr><td class='num'>9</td><td class='mono'>600887</td><td>伊利股份</td><td class='num strong'>166.9</td><td class='num'>241</td><td class='num'>81,695</td></tr><tr><td class='num'>10</td><td class='mono'>000651</td><td>格力电器</td><td class='num strong'>149.2</td><td class='num'>201</td><td class='num'>86,316</td></tr></tbody></table></div></div>
+        </div>
+        <div class='mini-card'><h4>2012Q4 公募重仓 Top 10（茅台/格力/地产蓝筹并立） <span class='sub-pill'>覆盖 2100 股 · 重仓总值 13709.8 亿</span></h4><div class='tbl-wrap'><table><thead><tr><th>#</th><th>代码</th><th>历史原简称</th><th class='num'>持股总值(亿)</th><th class='num'>基金数</th><th class='num'>持股(万股)</th></tr></thead><tbody><tr><td class='num'>1</td><td class='mono'>601318</td><td>中国平安</td><td class='num strong'>326.4</td><td class='num'>356</td><td class='num'>72,079</td></tr><tr><td class='num'>2</td><td class='mono'>000002</td><td>万  科Ａ</td><td class='num strong'>306.2</td><td class='num'>343</td><td class='num'>295,146</td></tr><tr><td class='num'>3</td><td class='mono'>600519</td><td>贵州茅台</td><td class='num strong'>302.2</td><td class='num'>350</td><td class='num'>14,459</td></tr><tr><td class='num'>4</td><td class='mono'>601166</td><td>兴业银行</td><td class='num strong'>271.5</td><td class='num'>344</td><td class='num'>162,652</td></tr><tr><td class='num'>5</td><td class='mono'>000651</td><td>格力电器</td><td class='num strong'>252.6</td><td class='num'>318</td><td class='num'>99,070</td></tr><tr><td class='num'>6</td><td class='mono'>600016</td><td>民生银行</td><td class='num strong'>241.6</td><td class='num'>271</td><td class='num'>307,362</td></tr><tr><td class='num'>7</td><td class='mono'>600036</td><td>招商银行</td><td class='num strong'>230.5</td><td class='num'>238</td><td class='num'>167,621</td></tr><tr><td class='num'>8</td><td class='mono'>600048</td><td>保利地产 <span class='s-note'>(现保利发展)</span></td><td class='num strong'>230.0</td><td class='num'>371</td><td class='num'>169,098</td></tr><tr><td class='num'>9</td><td class='mono'>600000</td><td>浦发银行</td><td class='num strong'>175.9</td><td class='num'>256</td><td class='num'>177,361</td></tr><tr><td class='num'>10</td><td class='mono'>600887</td><td>伊利股份</td><td class='num strong'>161.8</td><td class='num'>253</td><td class='num'>73,607</td></tr></tbody></table></div></div>
+      </div>
+
+      <div class="tab-pane" data-group="dom3" id="d3-contrib">
+        <p style="font-size:13.5px;color:#475569;"><strong>水面下的新一代十倍股：</strong>在 2009.8–2012.11 沪深 300 跌 -44.3% 的漫长熊市里，拖累指数的全是<strong>中信证券(-56%)、招行(-42%)、浦发(-51%)、联通(-60%)、中石化(-54%)</strong>；而逆势领涨正贡献的是<strong>贵州茅台(+64%)、包钢稀土(+297%)、格力电器(+67%)、云南白药(+126%)、山西汾酒(+127%)</strong>，更有移动互联网智能手机与安防浪潮催生的<strong>大华股份(+572.7%!)、歌尔声学(+510.0%!)、金螳螂(+401.3%)</strong>在熊市里狂飙 5 倍！</p>
+        <div class='mini-card'><h4>四万亿脉冲快牛 B3→T4（2008.10→2009.7）正负贡献 Top 7 <span class='sub-pill'>可比 1543 股 · 中位数 +161.5% · 上涨占比 99.9%</span></h4><div class='two-col'><div class='tbl-wrap'><div class='tbl-cap up'>正贡献 Top 7（抗跌/领涨）</div><table><thead><tr><th>股票</th><th class='num'>期初权重</th><th class='num'>复权涨跌</th><th class='num'>贡献</th></tr></thead><tbody><tr><td>中国平安</td><td class='num'>2.55%</td><td class='num up'>+168.7%</td><td class='num up strong'>+4.30pp</td></tr><tr><td>中信证券</td><td class='num'>3.35%</td><td class='num up'>+117.0%</td><td class='num up strong'>+3.92pp</td></tr><tr><td>浦发银行</td><td class='num'>1.68%</td><td class='num up'>+226.4%</td><td class='num up strong'>+3.81pp</td></tr><tr><td>兴业银行</td><td class='num'>1.41%</td><td class='num up'>+252.4%</td><td class='num up strong'>+3.55pp</td></tr><tr><td>交通银行</td><td class='num'>1.92%</td><td class='num up'>+160.2%</td><td class='num up strong'>+3.07pp</td></tr><tr><td>招商银行</td><td class='num'>2.42%</td><td class='num up'>+119.4%</td><td class='num up strong'>+2.89pp</td></tr><tr><td>宝钢股份</td><td class='num'>2.29%</td><td class='num up'>+116.6%</td><td class='num up strong'>+2.67pp</td></tr></tbody></table></div><div class='tbl-wrap'><div class='tbl-cap dn'>负贡献 Top 7（权重拖累）</div><table><thead><tr><th>股票</th><th class='num'>期初权重</th><th class='num'>复权涨跌</th><th class='num'>贡献</th></tr></thead><tbody><tr><td>攀钢钢钒 <span class='s-note'>(现钒钛股份)</span></td><td class='num'>0.50%</td><td class='num dn'>-8.7%</td><td class='num dn strong'>-0.04pp</td></tr><tr><td>金浦钛业</td><td class='num'>0.03%</td><td class='num dn'>+1.5%</td><td class='num dn strong'>+0.00pp</td></tr><tr><td>海润光伏/申龙高科 <span class='s-note'>(现退市海润)</span></td><td class='num'>0.01%</td><td class='num dn'>+5.7%</td><td class='num dn strong'>+0.00pp</td></tr><tr><td>大为股份</td><td class='num'>0.00%</td><td class='num dn'>+98.8%</td><td class='num dn strong'>+0.00pp</td></tr><tr><td>海通证券</td><td class='num'>0.12%</td><td class='num dn'>+3.4%</td><td class='num dn strong'>+0.00pp</td></tr><tr><td>山子高科</td><td class='num'>0.00%</td><td class='num dn'>+113.5%</td><td class='num dn strong'>+0.00pp</td></tr><tr><td>中天服务</td><td class='num'>0.00%</td><td class='num dn'>+134.7%</td><td class='num dn strong'>+0.00pp</td></tr></tbody></table></div></div></div>
+        <div class='mini-card'><h4>三年漫长熊市 T4→B5（2009.7→2012.11）逆势赢家 vs 权重拖累 <span class='sub-pill'>可比 1565 股 · 中位数 -30.8% · 上涨占比 21.9%</span></h4><div class='two-col'><div class='tbl-wrap'><div class='tbl-cap up'>正贡献 Top 7（抗跌/领涨）</div><table><thead><tr><th>股票</th><th class='num'>期初权重</th><th class='num'>复权涨跌</th><th class='num'>贡献</th></tr></thead><tbody><tr><td>贵州茅台</td><td class='num'>1.33%</td><td class='num up'>+64.2%</td><td class='num up strong'>+0.85pp</td></tr><tr><td>包钢稀土 <span class='s-note'>(现北方稀土·稀土十倍王)</span></td><td class='num'>0.11%</td><td class='num up'>+297.1%</td><td class='num up strong'>+0.32pp</td></tr><tr><td>格力电器</td><td class='num'>0.39%</td><td class='num up'>+67.2%</td><td class='num up strong'>+0.26pp</td></tr><tr><td>云南白药</td><td class='num'>0.17%</td><td class='num up'>+126.3%</td><td class='num up strong'>+0.21pp</td></tr><tr><td>山西汾酒</td><td class='num'>0.13%</td><td class='num up'>+127.4%</td><td class='num up strong'>+0.17pp</td></tr><tr><td>广汇股份 <span class='s-note'>(2012更名广汇能源)</span></td><td class='num'>0.10%</td><td class='num up'>+165.8%</td><td class='num up strong'>+0.17pp</td></tr><tr><td>伊利股份</td><td class='num'>0.11%</td><td class='num up'>+150.7%</td><td class='num up strong'>+0.17pp</td></tr></tbody></table></div><div class='tbl-wrap'><div class='tbl-cap dn'>负贡献 Top 7（权重拖累）</div><table><thead><tr><th>股票</th><th class='num'>期初权重</th><th class='num'>复权涨跌</th><th class='num'>贡献</th></tr></thead><tbody><tr><td>中信证券</td><td class='num'>2.35%</td><td class='num dn'>-56.4%</td><td class='num dn strong'>-1.33pp</td></tr><tr><td>招商银行</td><td class='num'>2.84%</td><td class='num dn'>-42.0%</td><td class='num dn strong'>-1.19pp</td></tr><tr><td>浦发银行</td><td class='num'>2.03%</td><td class='num dn'>-50.9%</td><td class='num dn strong'>-1.03pp</td></tr><tr><td>中国联通</td><td class='num'>1.62%</td><td class='num dn'>-60.1%</td><td class='num dn strong'>-0.98pp</td></tr><tr><td>中国石化</td><td class='num'>1.74%</td><td class='num dn'>-53.6%</td><td class='num dn strong'>-0.93pp</td></tr><tr><td>交通银行</td><td class='num'>1.67%</td><td class='num dn'>-53.3%</td><td class='num dn strong'>-0.89pp</td></tr><tr><td>中国平安</td><td class='num'>2.26%</td><td class='num dn'>-38.1%</td><td class='num dn strong'>-0.86pp</td></tr></tbody></table></div></div></div>
+      </div>
+
+      <div class="tab-pane" data-group="dom3" id="d3-new">
+        <div class="two-col">
+          <div class="mini-card">
+            <h4>新经济孵化器：中小板扩容至 701 家 + 创业板 355 家</h4>
+            <ul>
+              <li>2009–2012 新上市的 880+ 家公司中，除农业银行、中国建筑、光大银行等最后一批传统大盘股外，<strong>超过 85% 是民营制造业、消费医药、TMT 与环保企业</strong>（如洋河股份、海康威视 2010.5 上市、永辉超市、碧水源、汇川技术、爱尔眼科、乐视网、东方财富等）。</li>
+              <li>虽然创业板 2010 年高估值发行后在 2011–2012 经历了残酷杀估值（1239→585 点，腰斩），但完成了产业集群储备，成为第 4 站（2013–2015）移动互联网大牛市的主力军。</li>
+            </ul>
+          </div>
+          <div class="mini-card">
+            <h4>指数宏观脾气的第二次漂移：总量指数与结构行情脱钩</h4>
+            <p>当六大传统央企银行锁死沪深 300/上证逾三成流通市值且受困于产能过剩与平台债担忧时，<strong>“看宏观总量炒大盘指数”的旧范式开始失灵</strong>——传统基建地产刺激只能制造越来越短的脉冲（从 09 年 9 个月缩到 10 年秋 82 天、再到 12 年春 77 天），而独立于地产信贷周期的智能手机链、医药消费已走出独立长牛。</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- D7 -->
+    <section class="chapter" id="sec-d7">
+      <div class="ch-head">
+        <h2>维度 7 · 转换过程：为什么“煤飞色舞”(+41%)与“2012 降准降息”都没能终结熊市？</h2>
+        <span class="ch-q">刺激边际递减与“极度低估+降息仍跌”的终极剖析</span>
+      </div>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>机械波段</th><th>区间</th><th class="num">幅度</th><th class="num">时长</th><th>前高突破判定</th><th>核心败因 / 破局机制</th></tr></thead>
+          <tbody><tr class=''><td class='strong'>R1 · 09秋冬复苏反抽</td><td class='mono'>2009-08-31 → 12-07</td><td class='num up strong'>+29.6%</td><td class='num'>64日</td><td>✗ 逼近前高(3787)未破</td><td>撞上09.12地产国四条 + 10.1央行首提准 + 10.4国十条最严限购 + 大行巨额配股再融资公告</td></tr><tr class='hl-warn'><td class='strong'>R2 · B4→T5 煤飞色舞</td><td class='mono'>2010-07-05 → 11-08</td><td class='num up strong'>+41.2%</td><td class='num'>82日</td><td>✗ 破30%阈值但未破R1高点</td><td>美联储QE2点燃有色煤炭，但直接撞上国内CPI破4.4%→5.1%！央行10-20突然加息+连提准+回归稳健</td></tr><tr class=''><td class='strong'>R3 · 12春首降准反弹</td><td class='mono'>2012-01-05 → 05-07</td><td class='num up strong'>+19.4%</td><td class='num'>77日</td><td>✗ 远未破前高，后跌破起点</td><td>虽PE仅11.3x(股债差99%分位)且已降准，但PPI正式转负滑向-3.6%(产能过剩杀盈利)+M1仅3.1%+再融资抽血5263亿+期指贴水偏空</td></tr><tr class='hl-good'><td class='strong'>★ B5 · 2012-12-03</td><td class='mono'>2012-12-03 → 15-06-08</td><td class='num up strong'>+153.9%</td><td class='num'>607日</td><td>✓ 终结三年熊市开启新周期</td><td>沪深300 PE杀穿9.6x极值 + 11月IPO实质暂停一年止血 + 非标/社融放量推动钱链转通畅 + 第二层四票同向翻多</td></tr></tbody>
+        </table>
+      </div>
+
+      <h3>双向反问对照表：三次失败反弹（R1–R3）vs 2012末真底（B5）</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>判别维度</th>
+              <th>R1 · 09秋冬反抽<br><span class="s-note">(+29.6% · 失败)</span></th>
+              <th>R2 · 10秋煤飞色舞<br><span class="s-note">(+41.2% · 百日夭折)</span></th>
+              <th>R3 · 12春首降准<br><span class="s-note">(+19.4% · 失败)</span></th>
+              <th style="background:#f0fdfa;color:#0f766e;">★ B5 · 2012-12-03<br><span class="s-note">(1949建国真底)</span></th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td>1. 通胀约束是否解除（央行能否真松）</td><td><span class="chk-n">✗ 通胀抬头，1月即提准</span></td><td><span class="chk-n">✗ CPI破4.4%，10月突加息!</span></td><td><span class="chk-y">✓ CPI回落，已3降准</span></td><td class="hl-good"><span class="chk-y">✓ CPI 1.7%，无通胀掣肘</span></td></tr>
+            <tr><td>2. 信用是否真正传出银行（M1/社融）</td><td><span class="chk-y">✓ M1 仍在 30%+ 惯性</span></td><td><span class="chk-p">△ M1 22% 但信贷被控</span></td><td><span class="chk-n">✗ M1 仅 3.1% 冰点淤积!</span></td><td class="hl-good"><span class="chk-y">✓ 非标社融放量·钱链通畅</span></td></tr>
+            <tr><td>3. 工业通缩/盈利下修是否见底企稳</td><td><span class="chk-y">✓ 盈利正V型恢复</span></td><td><span class="chk-y">✓ 2010业绩高点</span></td><td><span class="chk-n">✗ PPI刚转负加速杀盈利!</span></td><td class="hl-good"><span class="chk-p">△ PPI -2.2%触底企稳、PMI回50+</span></td></tr>
+            <tr><td>4. 股市融资抽血是否暂停或骤降</td><td><span class="chk-n">✗ 创业板开板+大行再融资</span></td><td><span class="chk-n">✗ 全年破1万亿超级抽血!</span></td><td><span class="chk-n">✗ 再融资5263亿+800家排队</span></td><td class="hl-good"><span class="chk-y">✓ 11月起IPO实质暂停1年!</span></td></tr>
+            <tr><td>5. 估值与第二层结构同向性</td><td><span class="chk-n">✗ PE 24x 偏贵</span></td><td><span class="chk-p">△ PE 16→20x 中性</span></td><td><span class="chk-p">△ 股债差99%但期指/股东分歧</span></td><td class="hl-good"><span class="chk-y">✓ PE 9.6x + 第二层4票同向多</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="callout bad">
+        <strong>本轮最具实战教育意义的两个教训：</strong><br>
+        ① <strong>R2（2010 秋“煤飞色舞”+41.2%）教训——外部放水救不了内部通胀紧缩：</strong>美联储 QE2 让全球商品狂飙，把 A 股资源股拉出 +41% 的逼空大浪；但只要国内 CPI 破 4% 逼迫央行加息提准（第一层钱链 100% 收紧）且年抽血 1 万亿，再猛的外部流动性行情也过不了百日；<br>
+        ② <strong>R3（2012 春季反弹）教训——“极度便宜（股债差 99% 分位）+ 央行降准降息”为什么还会再跌 22%？</strong>因为它踩中了经典的<strong>「盈利通缩下修陷阱」</strong>——2012 年 3 月 PPI 刚跌破 0% 加速下行，非金融企业盈利刚开始恶化，M1 趴在 3.1% 钱淤积在银行，外加 IPO/再融资抽血未停。<strong>低估值 + 初次降准不能阻止杀盈利的最后一跌，直到 PPI 止跌 + 社融把钱传出银行 + IPO 停发止血三者合一，才在 2012-12 见真底！</strong>
+      </div>
+    </section>
+
+    <!-- D8 -->
+    <section class="chapter" id="sec-d8">
+      <div class="ch-head">
+        <h2>维度 8 · 海外机制镜像对照（正例 + 反例）</h2>
+        <span class="ch-q">2009 同场救市后，为什么美股开启十年长牛，A 股却走成四年滞胀/过剩折返熊？</span>
+      </div>
+      <div class="two-col">
+        <div class="mini-card" style="border-left:4px solid #0f766e;">
+          <h4>正例镜像：美国 1970–1977 滞胀折返震荡市 & 日本 1992–1997 公共投资脉冲</h4>
+          <p><strong>机制共性：</strong>① 与<strong>美国 1970s</strong> 共享<strong>“一松就通胀过热、一紧就杀估值”</strong>的政策拉锯（标普 500 多次反弹 30%–40% 后被美联储抗通胀加息打回原形，估值从 18x 压缩至 7–8x ≈ 沪深 300 从 27x 压至 9.6x）；② 与<strong>日本 1990s 多次大规模公共建设刺激</strong>共享<strong>“基建刺激边际效应递减”</strong>——第一次刺激见效极快，但留下地方债务与传统建筑/重工业过剩产能后，后续刺激只能带来几个月的短命反弹。</p>
+        </div>
+        <div class="mini-card" style="border-left:4px solid #b45309;">
+          <h4>反例对照：美国 2009–2012（同在 2008 末救市，为何标普 500 走出长牛而 A 股连跌三年？）</h4>
+          <p><strong>四大制度与结构根源：</strong>① <strong>刺激载体不同</strong>：美国靠美联储 QE 压低利率 + 居民/银行漫长去杠杆（无实物投资过热，CPI 仅 1%–2%，美联储得以维持 7 年零利率），中国靠 9.6 万亿信贷猛砸基建地产，立刻引发通胀与产能过剩，迫使央行 2010 就急转紧缩；② <strong>股票供需完全相反</strong>：美股 2010–2012 上市公司每年数千亿美元<strong>净回购注销股票（缩股本）</strong>，A 股四年<strong>净抽血近 2.9 万亿、新发 +866 家（扩股本）</strong>；③ <strong>指数成分不同</strong>：标普 500 核心权重正转向苹果/谷歌/微软等全球高 ROE 科技巨头，而沪深 300 七成权重被重资产银行/两桶油/煤炭锁死（事实上 A 股里的歌尔声学、大华股份、茅台、格力同期同样走出了堪比美股的长牛！）。</p>
+        </div>
+      </div>
+    </section>
+
+    <!-- 9. VERDICT CARD -->
+    <section class="chapter" id="sec-verdict">
+      <div class="ch-head">
+        <h2>9. 第 3 站《主因裁决卡》（2008末–2012末）</h2>
+        <span class="ch-q">按因果审计链收口，不留模糊叙事</span>
+      </div>
+      <div class="verdict-grid">
+        <div class="vcard v-main">
+          <h4>核心矛盾 & 主导驱动（至多 2 项）</h4>
+          <p><strong>快牛驱动（B3→T4，+132.7%）：</strong>① <strong>9.59 万亿天量信贷 + M1 飙升</strong>在零 IPO 抽血真空期强行拔高估值（贡献 84%）；② 13.4x 极低起点提供的修复弹性。</p>
+          <p><strong>慢熊驱动（T4→B5，-44.3%）：</strong>① <strong>四万亿反噬双杀</strong>——先是 2010–11 抗通胀极限紧缩（21.5% 准备金率 + 地产限购），后是 2012 重工业产能过剩（PPI 转负）与 10.7 万亿平台债坏账担忧把银行/周期权重 PE 杀穿 9.6x；② <strong>四年近 2.9 万亿股权融资抽血</strong>抽干零增长的存量公募池。</p>
+        </div>
+        <div class="vcard">
+          <h4>放大机制 & 价格核算</h4>
+          <p><strong>结构放大器：</strong>高息刚兑信托/理财（8%–12%）崛起，一方面替城投续命，另一方面持续虹吸股市资金、抬高无风险折现率；同时股指期货与两融上线终结单边市。</p>
+          <p><strong>价格核算：</strong>四年全周期（B3→B5）沪深 300 净涨 +29.6%（PE 由 13.4x 降至 9.6x，盈利底盘大增），但<strong>存量个股中位数净涨 +84.0%</strong>——证明拖累指数的是七成传统权重，而非全市场企业停滞。</p>
+        </div>
+        <div class="vcard v-chal">
+          <h4>最强反证 & 竞争性解释</h4>
+          <p><strong>最强反证：</strong>① 2009 快牛期间 PPI 全程深处 -3% 至 -8.2% 通缩，证明<strong>“天量信贷开闸初期不需要当期盈利配合即可翻倍”</strong>；② 反过来，2010 年 GDP 高达 10.3%、企业利润增 +40%，以及 2012 上半年股债差达 99% 分位且央行连续降准降息，股市却均下跌——证明<strong>紧缩抽血期的高当期盈利、以及工业通缩初段的低估值+初降准，都挡不住熊市</strong>。</p>
+        </div>
+        <div class="vcard v-rule">
+          <h4>可迁移指纹（3 条当时可观察特征）</h4>
+          <ul>
+            <li><strong>指纹 1（纯信贷水牛高度怕微调）：</strong>在 PPI 为负时纯靠天量信贷拔估值的快牛，对<strong>“央行边际收水信号（定向央票/动态微调）+ 超级大盘 IPO 重启”</strong>极度敏感，无需等官方信贷下滑公布就会提前见顶。</li>
+            <li><strong>指纹 2（低估值 + 初降准 ≠ 底，须等 PPI 企稳与 M1 通畅）：</strong>当股债差分位 >90% 且央行开始降准，但 PPI 刚转负加速恶化、M1 趴在冰点时，过早抄底权重仍会遭遇“杀盈利+杀坏账预期”最后一跌。</li>
+            <li><strong>指纹 3（总量熊市看水面下公募重仓换王）：</strong>当传统权重锁死指数时，盯住熊市中逆势创历史新高并首次登顶公募重仓前五的新行业（如 2011–12 的白酒/家电/苹果安防链），它们就是下一轮的主角。</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- 10. CROSS-STATION SYNTHESIS (STATIONS 1-3: 2001-2012) -->
+    <section class="chapter" id="sec-cross3" style="border:2px solid #1e3a5f;">
+      <div class="ch-head">
+        <h2>★ 前三站（2001–2012 传统总量时代）横向总复盘：六大逻辑陷阱与五大底层共性</h2>
+        <span class="ch-q">打通十二年三轮完整牛熊的认知闭环</span>
+      </div>
+      <p>走完 2001–2012 前三站（中国加入 WTO、重化工业黄金十年、股改顺差超级泡沫、四万亿脉冲到产能过剩寻底），把三站硬数据并排摆在一起，可以极其清晰地提炼出<strong>单看单一指标必踩的 6 个逻辑陷阱</strong>，以及<strong>穿透表象真正稳固的 5 条底层共性</strong>：</p>
+
+      <h3>一、前三站暴露出的 6 大致命逻辑陷阱（为什么机械套指标会反复亏钱？）</h3>
+      <div class="tbl-wrap">
+        <table>
+          <thead><tr><th>逻辑陷阱</th><th>前三站实锤反例证据</th><th>正确认知与防坑规则</th></tr></thead>
+          <tbody>
+            <tr>
+              <td class="strong">陷阱 1<br>“GDP 高增长 / 当期盈利好 = 股市牛市”</td>
+              <td>① <strong>第1站(01–05)</strong> GDP 从 7.3% 升至 9.9%，存量个股中位数却暴跌 <strong>-71.6%</strong>；<br>② <strong>第3站(2010)</strong> GDP 10.3%、全 A 利润 +40%，大盘却跌；反过来 <strong>2009H1</strong> PPI -8.2% 深通缩，沪深300却暴涨 <strong>+132.7%</strong>。</td>
+              <td>股市交易的是<strong>边际折现率、制度产权与未来供需</strong>。56x 高估值+抽血能把高增长杀成四年熊；而 13x 低估值+9.6万亿信贷能在深通缩里拔出翻倍牛。</td>
+            </tr>
+            <tr>
+              <td class="strong">陷阱 2<br>“看央行加降息表面方向定松紧”</td>
+              <td>① <strong>第2站(05–07)</strong> 央行 81% 时间在提准加息，却涨出 <strong>+618.5%</strong> 史上最大牛市；<br>② <strong>第1站(02.6)</strong> 降息+钱链全绿、<strong>第3站(12H1)</strong> 连续 3 降准 2 降息，大盘照样跌破新低。</td>
+              <td>不能只看央行政策利率动作！必须查<strong>① 基础货币真源头（05–07 外汇占款洪流 + 负实际利率盖过小步加息）</strong>与<strong>② 终端活化（12H1 降准但 M1 仅 3.1%，钱淤在银行救不了通缩）</strong>。</td>
+            </tr>
+            <tr>
+              <td class="strong">陷阱 3<br>“滚动估值分位低 / 绝对低 PE = 马上见底”</td>
+              <td>① <strong>第1站(2003)</strong> 上证 PE 滚到近 5 年 2% 极低分位时绝对倍数仍有 <strong>34x</strong>，随后再腰斩至 16x；<br>② <strong>第3站(2012.1)</strong> 沪深300 PE 已低至 12x（股债差 <strong>99.4%</strong> 分位），随后仍再阴跌 11 个月杀穿至 <strong>9.6x</strong>。</td>
+              <td>① 泡沫后的 5 年滚动分位有“高基数幻觉”，必须核对<strong>绝对估值/跨制度锚</strong>；<br>② 当市场怀疑权重股存在<strong>未暴露资产负债表坏账（如 10.7 万亿城投债+产能过剩）且 PPI 刚转负</strong>时，低 PE 会发生“估值底击穿”。</td>
+            </tr>
+            <tr>
+              <td class="strong">陷阱 4<br>“把上证/沪深300指数涨跌当成全市场真相”</td>
+              <td>① <strong>第1站(01–05)</strong> 上证跌 -54.8%，但大盘蓝筹新股换血掩盖了<strong>存量个股中位数 -71.6%</strong> 的惨状；<br>② <strong>第3站(08.11–12.12)</strong> 反向失真：六巨象锁死三成权重压住沪深300仅涨 +29.6%，<strong>存量个股中位数实则大涨 +84.0%</strong>！</td>
+              <td>A 股每次大扩容与权重更替都会彻底改变指数结构。必须同时并列<strong>「加权指数 × 期初固定成分 × 全市场个股中位数」</strong>，否则会被指数幻觉严重误导。</td>
+            </tr>
+            <tr>
+              <td class="strong">陷阱 5<br>“看到资本市场出救市利好就抄底”</td>
+              <td>① <strong>第1站</strong> 01.10 暂停减持、02.6 停止减持、04.1 老国九条；<br>② <strong>第2站</strong> 08.4.24 降印花税（央行同期继续提准至 17.5%！）、08.9.18 汇金增持（撞上雷曼破产）。<strong>五次救市全部做成假底套人！</strong></td>
+              <td>当<strong>央行货币仍在收紧（左右互搏）</strong>、或<strong>中介强平/外部休克尚未出清</strong>时，单纯交易端降税/口号托市只能制造 6–30 天脉冲，绝不构成真底。</td>
+            </tr>
+            <tr>
+              <td class="strong">陷阱 6<br>“事后把晚于拐点公布的重磅政策当成见底/见顶因”</td>
+              <td>① <strong>2008-11-04</strong> 低点早于 11-09 四万亿公开；<br>② <strong>2009-08-03</strong> 顶部早于 8-11 官方公布 7 月信贷骤降。</td>
+              <td>市场拐点往往由<strong>先期约束变化</strong>（10月连降息+地产松绑；09年7月定向惩罚央票+大盘IPO）率先定价，重磅官宣与月度宏观数据更多充当<strong>反转确认与趋势加速器</strong>。</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>二、穿透前三站（2001–2012）真正成立的 5 大底层共性</h3>
+      <div class="verdict-grid">
+        <div class="vcard v-rule">
+          <h4>共性 1 · 真底的“四把钥匙”缺一不可</h4>
+          <p>对比全部 <strong>11 次失败反弹</strong>与 <strong>3 次历史真大底（05.6 B2、08.11 B3、12.12 B5）</strong>，真底无一例外同时集齐了四把钥匙：① <strong>绝对估值杀透</strong>（PE 10x–16x，不再有泡沫水分）；② <strong>股票抽血供给急刹</strong>（三次真大底全部伴随 <strong>IPO 实质暂停止血</strong>！）；③ <strong>货币与核心监管停止左右互搏、转向同向宽松且钱能传出银行</strong>；④ <strong>强平链条出清</strong>（05 券商综合治理兜底、08 赎回衰竭、12 产业资本转净增持）。</p>
+        </div>
+        <div class="vcard v-rule">
+          <h4>共性 2 · 真顶总死于“数量硬锁喉 + 天量股票供给”双击</h4>
+          <p>温和加息或提印花税（如 2006–07 前五次加息与 5·30）杀不死牛市；前三站每一次大顶（01.6 T1、04.4 T2、07.10 T3、09.8 T4、10.11 T5），全部倒在<strong>「信贷数量硬刹车（铁本严控 / 从紧额度管制 / 17.5%–21.5% 极限提准 / 定向央票）」叠加「巨量股票抽血（国有股减持 / 07 中石油+大小非 7,723 亿 / 09 中建重启+10 年破万亿融资）」</strong>的双重夹击之下。</p>
+        </div>
+        <div class="vcard v-main">
+          <h4>共性 3 · 部门资产负债表健康度决定刺激的斜率与寿命</h4>
+          <p>为什么 2005–07 能涨 6 倍、2009 能涨 1.3 倍，而 2010 与 2012 的刺激越来越短命？<strong>上一轮排毒越彻底、存量杠杆越低，下一轮扩表弹性越猛</strong>：第 1 站汇金给银行排完毒 + 居民地方零杠杆 → 才有第 2、3 站初期的狂飙；而第 3 站四万亿把地方城投干出 10.7 万亿债务、把重工业干出过剩产能后，传统总量刺激从此边际失灵，逼出第 4 站脱实向虚的影子银行与杠杆水牛。</p>
+        </div>
+        <div class="vcard">
+          <h4>共性 4 · 股市自身资金供需账本拥有“一票否决权”</h4>
+          <p>宏观流动性 ≠ 股市买盘。当<strong>年度 IPO+再融资抽血占流通市值 6%–8%（01–04）或突破万亿（2010–12）</strong>，同时场外储蓄被<strong>买房或高息刚兑理财（8%–12%）</strong>截流、公募规模停滞时，再好的 GDP 或降准也推不动总量牛市；反之，只有当<strong>负实际利率/赚钱效应驱动居民储蓄大规模搬家（06–07 公募暴增 7 倍）或零 IPO 真空期遇上天量信贷溢出（09H1）</strong>，才会有全面指数大牛。</p>
+        </div>
+      </div>
+      <div class="callout good" style="margin-top:14px;">
+        <strong>共性 5 · 熊市水面下的“主导企业换王”，永远领先下一轮牛市 1–2 年：</strong><br>
+        ① 第 1 站（01–05）漫长熊市里，老庄股灭绝，<strong>宝钢/招行/石化/长电/茅台</strong>悄悄占领公募前十 → 成为第 2 站（05–07）重工业金融大牛主角；<br>
+        ② 第 3 站（09–12）漫长熊市里，金融石化沦为泥潭，<strong>贵州茅台首次登顶公募第一重仓，格力/白药/歌尔声学(+510%)/大华股份(+573%)逆势狂飙，355 家创业板公司完成集结</strong> → 已经为第 4 站（2013–2015 移动互联网与成长大牛）和第 5 站（核心资产）写好了剧本！
+      </div>
+    </section>
+  </main>
+</div>
+
+<script>
+document.querySelectorAll('.tabs').forEach(bar => {
+  const grp = bar.dataset.tabgroup;
+  bar.querySelectorAll('.tab-btn').forEach(btn => {
+    btn.addEventListener('click', () => {
+      bar.querySelectorAll('.tab-btn').forEach(b => b.classList.remove('active'));
+      btn.classList.add('active');
+      document.querySelectorAll(`.tab-pane[data-group="${grp}"]`).forEach(p => {
+        p.classList.toggle('active', p.id === btn.dataset.target);
+      });
+    });
+  });
+});
+
+const tocLinks = Array.from(document.querySelectorAll('#toc a'));
+const sections = tocLinks.map(a => document.querySelector(a.getAttribute('href'))).filter(Boolean);
+const obs = new IntersectionObserver(entries => {
+  entries.forEach(e => {
+    if (e.isIntersecting) {
+      tocLinks.forEach(a => a.classList.toggle('active', a.getAttribute('href') === '#' + e.target.id));
+    }
+  });
+}, { rootMargin: '-15% 0px -70% 0px' });
+sections.forEach(s => obs.observe(s));
+</script>
+</body>
+</html>
